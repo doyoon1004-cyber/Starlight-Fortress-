@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>별빛 요새 - STARLIGHT DEFENSE</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="별빛 요새">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060811">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='0.5' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='0.5' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%EB%B3%84%EB%B9%9B%20%EC%9A%94%EC%83%88%20-%20STARLIGHT%20DEFENSE%22%2C%22short_name%22%3A%22%EB%B3%84%EB%B9%9B%20%EC%9A%94%EC%83%88%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%23060811%22%2C%22theme_color%22%3A%22%23060811%22%7D">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 if(typeof Peer==='undefined'){
@@ -248,7 +256,7 @@ function initStars(){
 }
 initStars();addEventListener('resize',initStars);
 
-const GAME_VERSION='1.0.0'; // 업데이트할 때마다 이 숫자를 올려주세요
+const GAME_VERSION='1.0.2'; // 업데이트할 때마다 이 숫자를 올려주세요
 
 function showUpdateBanner(){
   if(document.getElementById('updateBanner'))return;
@@ -267,8 +275,12 @@ async function checkUpdate(){
     const m=txt.match(/const GAME_VERSION='([^']+)'/);
     if(!m||m[1]===GAME_VERSION)return;
     const inMenu=getComputedStyle(document.getElementById('mainMenuOverlay')).display!=='none';
-    if(inMenu&&!roomCode)location.reload();
-    else showUpdateBanner();
+    let done=false;
+    try{done=sessionStorage.getItem('sd_reloaded')===m[1];}catch(e){}
+    if(inMenu&&!roomCode&&!done){
+      try{sessionStorage.setItem('sd_reloaded',m[1]);}catch(e){}
+      location.reload();
+    }else showUpdateBanner();
   }catch(e){}
 }
 setInterval(checkUpdate,30000);
