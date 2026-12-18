@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>별빛 요새 - STARLIGHT DEFENSE v2.0.3</title>
+<title>별빛 요새 - STARLIGHT DEFENSE v2.0.5</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="별빛 요새">
@@ -135,7 +135,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div class="title-box">
         <div class="logo">✦</div>
-        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.0.3</span></h1><p>STARLIGHT DEFENSE · 메카닉 포탑 & 실시간 협동전</p></div>
+        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.0.5</span></h1><p>STARLIGHT DEFENSE · 메카닉 포탑 & 실시간 협동전</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -207,7 +207,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 <div class="header">
   <div class="title-box">
     <div class="logo">✦</div>
-    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.0.3</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
+    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.0.5</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
   </div>
   <div class="top-controls">
     <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -263,7 +263,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 </div>
 
 <script>
-const GAME_VERSION = '2.0.3';
+const GAME_VERSION = '2.0.5';
 
 const sCanvas=document.getElementById('starBg'),sCtx=sCanvas.getContext('2d');
 let stars=[];
@@ -373,9 +373,9 @@ function synKey(a,b){ return a<b ? `${a}+${b}` : `${b}+${a}`; }
 
 let save=JSON.parse(localStorage.getItem('sd_save_v9')||'null');
 // 최초 1회 전체 진행사항 초기화 플래그 체크
-if(!localStorage.getItem('sd_first_reset_done_v1')){
-  ['sd_save_v9','sd_save_v8','sd_save_v7','sd_version'].forEach(k=>localStorage.removeItem(k));
-  localStorage.setItem('sd_first_reset_done_v1','1');
+if(!localStorage.getItem('sd_first_reset_done_v2')){
+  ['sd_save_v9','sd_save_v8','sd_save_v7','sd_version','sd_first_reset_done_v1'].forEach(k=>localStorage.removeItem(k));
+  localStorage.setItem('sd_first_reset_done_v2','1');
   save=null;
 }
 if(!save){
@@ -633,7 +633,11 @@ function selectMode(m){
 }
 function openMenu(){state.active=false;document.getElementById('endOverlay').style.display='none';document.getElementById('mainMenuOverlay').style.display='flex';renderMenu();}
 function startGame(){document.getElementById('mainMenuOverlay').style.display='none';selTowerId=save.deck[0];selTowerId2P=save.deck[1]||save.deck[0];resetStage(true);}
-function goNextStage(){if(curStageId<STAGES.length)curStageId++;startGame();}
+let lastGameWon=false;
+function goNextStage(){
+  if(lastGameWon && curStageId<STAGES.length) curStageId++;
+  startGame();
+}
 
 function resetStage(genTrees){
   const st=STAGES[curStageId-1];
@@ -933,6 +937,19 @@ function update(dt){
   state.texts.forEach(t=>{t.y-=26*dt;t.life-=dt;});
   state.texts=state.texts.filter(t=>t.life>0);
   state.towers.forEach(t=>{if(t.recoil>0)t.recoil=Math.max(0,t.recoil-dt*4.5);});
+
+  // 보스 체력바 실시간 연동
+  const boss=state.enemies.find(e=>e.boss);
+  const bossWrap=document.getElementById('bossBarWrap');
+  if(boss){
+    bossWrap.style.display='block';
+    document.getElementById('bossNameText').textContent=`👑 ${STAGES[curStageId-1].name} 보스`;
+    document.getElementById('bossHpText').textContent=`${Math.max(0,Math.ceil(boss.hp)).toLocaleString()} / ${Math.ceil(boss.maxHp).toLocaleString()}`;
+    document.getElementById('bossBarFill').style.width=`${Math.max(0,Math.min(100,(boss.hp/boss.maxHp)*100))}%`;
+  }else{
+    bossWrap.style.display='none';
+  }
+
   if(!state.active)return;
   const st=STAGES[curStageId-1], pts=st.pts;
 
@@ -948,6 +965,8 @@ function update(dt){
   for(let i=state.enemies.length-1;i>=0;i--){
     const e=state.enemies[i];
     if(e.slow>0)e.slow-=dt;
+    if(e.poison>0){e.poison-=dt;e.hp-=12*dt;}
+    if(e.stun>0){e.stun-=dt;continue;}
     e.walk+=dt*8;
     const sp=e.slow>0?e.speed*.5:e.speed;
     const tg=pts[e.wp],tx=tg.c*TILE+TILE/2,ty=tg.r*TILE+TILE/2,d=Math.hypot(tx-e.x,ty-e.y);
@@ -962,15 +981,36 @@ function update(dt){
 
   state.towers.forEach(t=>{
     if(t.type==='buff'||t.type==='chronoBuff')return;
-    t.cd-=dt;
-    const inR=state.enemies.filter(e=>Math.hypot(e.x-t.x,e.y-t.y)<=t.range);
+    // 주변 버프탑 효과 계산
+    let rateMult=1;
+    let rangeMult=1;
+    state.towers.forEach(other=>{
+      if(other===t)return;
+      if(Math.hypot(other.x-t.x,other.y-t.y)<=other.range){
+        if(other.type==='buff')rateMult+=0.25;
+        if(other.type==='chronoBuff'){rateMult+=0.3;rangeMult+=0.2;}
+      }
+    });
+    t.cd-=dt*rateMult;
+    const effRange=t.range*rangeMult;
+    const inR=state.enemies.filter(e=>Math.hypot(e.x-t.x,e.y-t.y)<=effRange);
     if(!inR.length||t.cd>0)return;
     t.cd=t.rate;t.angle=Math.atan2(inR[0].y-t.y,inR[0].x-t.x);t.recoil=1;
     const effDmg=t.dmg*(1+(t.synBonus||0));
     if(t.type==='laser'||t.type==='multiLaser'){
       inR.slice(0,t.type==='multiLaser'?3:1).forEach(tg=>{tg.hp-=effDmg;addParticles(tg.x,tg.y,t.color,5);state.projs.push({beam:true,x1:t.x,y1:t.y,x2:tg.x,y2:tg.y,life:.16,color:t.color});});
+    }else if(t.type==='chain'){
+      let prev=t;
+      inR.slice(0,4).forEach(tg=>{tg.hp-=effDmg;addParticles(tg.x,tg.y,t.color,4);state.projs.push({beam:true,x1:prev.x,y1:prev.y,x2:tg.x,y2:tg.y,life:.14,color:t.color});prev=tg;});
+    }else if(t.type==='aura'){
+      addShockwave(t.x,t.y,t.color,effRange);
+      inR.forEach(tg=>{tg.hp-=effDmg;addParticles(tg.x,tg.y,t.color,3);});
     }else if(t.type==='whalePiercing'){
       state.projs.push({linear:true,type:'whalePiercing',x:t.x,y:t.y,vx:Math.cos(t.angle)*300,vy:Math.sin(t.angle)*300,angle:t.angle,dmg:effDmg,radius:TILE*1.5,hitIds:new Set()});
+    }else if(t.type==='multi'){
+      inR.slice(0,2).forEach(tg=>state.projs.push({x:t.x,y:t.y,tg,dmg:effDmg,color:t.color,type:'single'}));
+    }else if(t.type==='missileSalvo'){
+      inR.slice(0,4).forEach(tg=>state.projs.push({x:t.x,y:t.y,tg,dmg:effDmg,color:t.color,type:'splash'}));
     }else{
       state.projs.push({x:t.x,y:t.y,tg:inR[0],dmg:effDmg,color:t.color,type:t.type});
     }
@@ -988,8 +1028,24 @@ function update(dt){
     if(!state.enemies.includes(p.tg)){state.projs.splice(i,1);continue;}
     const d=Math.hypot(p.tg.x-p.x,p.tg.y-p.y);
     if(d<420*dt){
-      if(p.type==='splash')state.enemies.forEach(e=>{if(Math.hypot(e.x-p.tg.x,e.y-p.tg.y)<=62)e.hp-=p.dmg;});
-      else{p.tg.hp-=p.dmg;if(p.type==='slow')p.tg.slow=2.2;}
+      if(p.type==='splash'||p.type==='meteor'||p.type==='novaBlast'||p.type==='melonBomb'||p.type==='leekBlast'){
+        const rad=p.type==='novaBlast'?85:(p.type==='meteor'?75:62);
+        addShockwave(p.tg.x,p.tg.y,p.color,rad);
+        state.enemies.forEach(e=>{if(Math.hypot(e.x-p.tg.x,e.y-p.tg.y)<=rad)e.hp-=p.dmg;});
+      }else if(p.type==='stun'){
+        addShockwave(p.tg.x,p.tg.y,p.color,68);
+        state.enemies.forEach(e=>{if(Math.hypot(e.x-p.tg.x,e.y-p.tg.y)<=68){e.hp-=p.dmg;e.stun=1.1;}});
+      }else if(p.type==='heavySlow'){
+        addShockwave(p.tg.x,p.tg.y,p.color,64);
+        state.enemies.forEach(e=>{if(Math.hypot(e.x-p.tg.x,e.y-p.tg.y)<=64){e.hp-=p.dmg;e.slow=3.0;}});
+      }else{
+        const isCrit=p.type==='crit'&&Math.random()<0.35;
+        p.tg.hp-=isCrit?p.dmg*2.2:p.dmg;
+        if(isCrit)addFloatText(p.tg.x,p.tg.y-12,'CRIT!','#fde047');
+        if(p.type==='slow')p.tg.slow=2.2;
+        if(p.type==='poison')p.tg.poison=3.5;
+        if(p.type==='goldShot'&&!save.isDev){state.coins+=4;state.normalCoins=state.coins;}
+      }
       addParticles(p.tg.x,p.tg.y,p.color,5);state.projs.splice(i,1);
     }else{p.x+=(p.tg.x-p.x)/d*420*dt;p.y+=(p.tg.y-p.y)/d*420*dt;}
   }
@@ -1014,10 +1070,21 @@ function update(dt){
 
 function finishGame(win){
   state.active=false;
+  lastGameWon=win;
   const st=STAGES[curStageId-1];
   document.getElementById('endIcon').textContent=win?'🏆':'💔';
   document.getElementById('endTitle').textContent=win?`STAGE ${st.id} 클리어!`:'별빛 요새 함락';
   document.getElementById('endDesc').textContent=win?`💎 ${st.reward} 크리스탈을 획득했습니다!`:'생명력이 모두 소진되었습니다.';
+  const nextBtn=document.getElementById('nextStageBtn');
+  if(win){
+    if(curStageId>=STAGES.length){
+      nextBtn.textContent='↻ 다시 플레이';
+    }else{
+      nextBtn.textContent='다음 스테이지 ➔';
+    }
+  }else{
+    nextBtn.textContent='↻ 다시 도전하기';
+  }
   document.getElementById('endOverlay').style.display='flex';
   if(win&&!save.isDev){
     save.crystals+=st.reward;
@@ -1095,6 +1162,14 @@ function draw(time){
     else{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,4.8,0,Math.PI*2);ctx.fill();}
   });
   state.parts.forEach(p=>{ctx.fillStyle=p.color;ctx.globalAlpha=Math.max(0,p.life*2);ctx.beginPath();ctx.arc(p.x,p.y,p.r||2.5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
+  state.rings.forEach(rg=>{
+    ctx.save();
+    ctx.strokeStyle=rg.color;
+    ctx.globalAlpha=Math.max(0,rg.life/rg.maxLife);
+    ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(rg.x,rg.y,rg.r,0,Math.PI*2);ctx.stroke();
+    ctx.restore();
+  });
   state.texts.forEach(t=>{ctx.fillStyle=t.color;ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(t.txt,t.x,t.y);});
   ctx.restore();
 }
