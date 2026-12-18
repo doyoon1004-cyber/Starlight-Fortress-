@@ -372,15 +372,14 @@ function synKey(a,b){ return a<b ? `${a}+${b}` : `${b}+${a}`; }
 })();
 
 let save=JSON.parse(localStorage.getItem('sd_save_v9')||'null');
+// 최초 1회 전체 진행사항 초기화 플래그 체크
+if(!localStorage.getItem('sd_first_reset_done_v1')){
+  ['sd_save_v9','sd_save_v8','sd_save_v7','sd_version'].forEach(k=>localStorage.removeItem(k));
+  localStorage.setItem('sd_first_reset_done_v1','1');
+  save=null;
+}
 if(!save){
-  const oldSave=JSON.parse(localStorage.getItem('sd_save_v8')||'null')||JSON.parse(localStorage.getItem('sd_save_v7')||'null');
-  if(oldSave){
-    const migratedStage=(oldSave.unlockedStage>=11)?13:oldSave.unlockedStage;
-    const migratedNormal=(oldSave.normalUnlockedStage>=11)?13:oldSave.normalUnlockedStage;
-    save={...oldSave,unlockedStage:migratedStage,normalUnlockedStage:migratedNormal,discoveredSynergies:oldSave.discoveredSynergies||[]};
-  }else{
-    save={crystals:0,unlockedStage:1,unlockedTowers:['spark','frost','comet'],deck:['spark','frost','comet'],isDev:false,devUnlocked:false,normalCrystals:0,normalUnlockedStage:1,leekUnlocked:false,watermelonUnlocked:false,whaleUnlocked:false,discoveredSynergies:[]};
-  }
+  save={crystals:0,unlockedStage:1,unlockedTowers:['spark','frost','comet'],deck:['spark','frost','comet'],isDev:false,devUnlocked:false,normalCrystals:0,normalUnlockedStage:1,leekUnlocked:false,watermelonUnlocked:false,whaleUnlocked:false,discoveredSynergies:[]};
 }
 if(!Array.isArray(save.discoveredSynergies))save.discoveredSynergies=[];
 if(save.unlockedStage>=11&&save.unlockedStage<13)save.unlockedStage=13;
