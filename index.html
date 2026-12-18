@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>별빛 요새 - STARLIGHT DEFENSE v2.0.5</title>
+<title>별빛 요새 - STARLIGHT DEFENSE v2.0.6</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="별빛 요새">
@@ -135,7 +135,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div class="title-box">
         <div class="logo">✦</div>
-        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.0.5</span></h1><p>STARLIGHT DEFENSE · 메카닉 포탑 & 실시간 협동전</p></div>
+        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.0.6</span></h1><p>STARLIGHT DEFENSE · 메카닉 포탑 & 실시간 협동전</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -207,7 +207,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 <div class="header">
   <div class="title-box">
     <div class="logo">✦</div>
-    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.0.5</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
+    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.0.6</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
   </div>
   <div class="top-controls">
     <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -263,7 +263,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 </div>
 
 <script>
-const GAME_VERSION = '2.0.5';
+const GAME_VERSION = '2.0.6';
 
 const sCanvas=document.getElementById('starBg'),sCtx=sCanvas.getContext('2d');
 let stars=[];
@@ -1149,8 +1149,32 @@ function draw(time){
     ctx.save();ctx.strokeStyle=syn.color;ctx.globalAlpha=0.65;ctx.lineWidth=2.5;ctx.setLineDash([5,5]);
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
   });
+  if(inspected){
+    const rVis=inspected.range>=9000?Math.max(canvas.width,canvas.height):inspected.range;
+    ctx.save();
+    ctx.fillStyle='rgba(56,189,248,0.08)';
+    ctx.strokeStyle=inspected.color||'#38bdf8';
+    ctx.lineWidth=2;
+    ctx.setLineDash([6,4]);
+    ctx.beginPath();ctx.arc(inspected.x,inspected.y,rVis,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
   if(hoverTile){
     const blocked=state.pathSet.has(`${hoverTile.c},${hoverTile.r}`)||state.trees.has(`${hoverTile.c},${hoverTile.r}`);
+    const existing=state.towers.find(t=>t.c===hoverTile.c&&t.r===hoverTile.r);
+    if(!existing&&!blocked){
+      const sp=TOWERS.find(x=>x.id===selTowerId);
+      if(sp){
+        const rVis=sp.range>=9000?Math.max(canvas.width,canvas.height):sp.range;
+        ctx.save();
+        ctx.fillStyle='rgba(78,204,163,0.10)';
+        ctx.strokeStyle=sp.color||'#4ecca3';
+        ctx.lineWidth=1.8;
+        ctx.setLineDash([5,5]);
+        ctx.beginPath();ctx.arc(hoverTile.c*TILE+TILE/2,hoverTile.r*TILE+TILE/2,rVis,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.restore();
+      }
+    }
     ctx.fillStyle=blocked?'rgba(244,63,94,.2)':'rgba(78,204,163,.16)';
     ctx.fillRect(hoverTile.c*TILE+2,hoverTile.r*TILE+2,TILE-4,TILE-4);
   }
