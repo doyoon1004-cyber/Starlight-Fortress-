@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>별빛 요새 - STARLIGHT DEFENSE v2.2.3</title>
+<title>별빛 요새 - STARLIGHT DEFENSE v2.2.4</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="별빛 요새">
@@ -130,7 +130,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div class="title-box">
         <div class="logo">✦</div>
-        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.2.3</span></h1><p>STARLIGHT DEFENSE · 메카닉 포탑 & 실시간 협동전</p></div>
+        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.2.4</span></h1><p>STARLIGHT DEFENSE · 메카닉 포탑 & 실시간 협동전</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -202,7 +202,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 <div class="header">
   <div class="title-box">
     <div class="logo">✦</div>
-    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.2.3</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
+    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.2.4</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
   </div>
   <div class="top-controls">
     <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -258,7 +258,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 </div>
 
 <script>
-const GAME_VERSION = '2.2.3';
+const GAME_VERSION = '2.2.4';
 
 // 최초 실행 1회 전체 진행사항 초기화
 if(!localStorage.getItem('sd_first_reset_done_v2')){
@@ -576,60 +576,130 @@ function drawTurretGraphic(c, t, angle, recoil, lvl, time){
 }
 
 function drawEnemyGraphic(c, e, st, time){
-  const rad=e.boss?20:(e.kind==='heavy'?14:(e.kind==='scout'?10:12));
+  const rad=e.boss?21:(e.kind==='heavy'?14.5:(e.kind==='scout'?10.5:12.5));
   const hit=e.hitFlash>0;
   const col=hit?'#ffffff':(e.slow>0?'#38bdf8':(e.stun>0?'#facc15':(e.poison>0?'#a3e635':st.enemyColors[e.boss?2:(e.kind==='heavy'?1:0)])));
   c.save();
   c.translate(e.x,e.y);
+  // 바닥 그림자
   c.fillStyle='rgba(0,0,0,0.45)';
-  c.beginPath();c.ellipse(0,rad*0.72,rad*0.95,rad*0.42,0,0,Math.PI*2);c.fill();
+  c.beginPath();c.ellipse(0,rad*0.74,rad*0.98,rad*0.44,0,0,Math.PI*2);c.fill();
 
-  const sway=Math.sin((e.walk||0)+e.eid)*2.2;
+  const sway=Math.sin((e.walk||0)+e.eid)*2.4;
   c.translate(0,sway*0.45);
   c.rotate(e.angle||0);
 
+  // 보스 전용 회전 오라 & 왕관
   if(e.boss){
-    c.save();c.rotate(time*2.1);
-    c.strokeStyle='rgba(244,63,94,0.8)';c.lineWidth=2.4;c.setLineDash([7,5]);
-    c.beginPath();c.arc(0,0,rad+8,0,Math.PI*2);c.stroke();
+    c.save();c.rotate(time*2.2);
+    c.strokeStyle='rgba(244,63,94,0.85)';c.lineWidth=2.5;c.setLineDash([7,5]);
+    c.beginPath();c.arc(0,0,rad+9,0,Math.PI*2);c.stroke();
+    c.strokeStyle='rgba(251,191,36,0.6)';c.lineWidth=1.5;c.setLineDash([3,6]);
+    c.beginPath();c.arc(0,0,rad+14,0,Math.PI*2);c.stroke();
     c.restore();
   }
 
   c.fillStyle=col;
   c.strokeStyle='#0f172a';
   c.lineWidth=1.8;
-  if(st.id===11){
-    c.fillStyle=hit?'#fff':'#ecfccb';c.fillRect(-rad*0.4,-rad*0.6,rad*0.8,rad*1.2);
-    c.fillStyle=hit?'#fff':'#65a30d';c.beginPath();c.moveTo(0,-rad*0.5);c.lineTo(rad,-rad*1.1);c.lineTo(rad*0.3,0);c.lineTo(rad,rad*1.1);c.lineTo(0,rad*0.5);c.closePath();c.fill();
-  }else if(st.id===12){
-    c.fillStyle=hit?'#fff':'#16a34a';c.beginPath();c.arc(0,0,rad,0,Math.PI*2);c.fill();c.stroke();
-    c.fillStyle=hit?'#fff':'#f43f5e';c.beginPath();c.arc(0,0,rad*0.72,0,Math.PI*2);c.fill();
-    c.fillStyle='#0f172a';c.fillRect(-3,-4,2,3);c.fillRect(3,2,2,3);c.fillRect(-1,4,2,2);
-  }else if(st.id===13){
-    c.fillStyle=hit?'#fff':'#0284c7';c.beginPath();c.ellipse(0,0,rad*1.2,rad*0.82,0,0,Math.PI*2);c.fill();c.stroke();
-    c.fillStyle='#38bdf8';c.beginPath();c.moveTo(-rad*0.9,0);c.lineTo(-rad*1.55,-rad*0.55);c.lineTo(-rad*1.3,0);c.lineTo(-rad*1.55,rad*0.55);c.closePath();c.fill();
-  }else if(st.id===2||st.id===7){
-    c.beginPath();c.moveTo(rad*1.15,0);c.lineTo(0,-rad*0.95);c.lineTo(-rad,0);c.lineTo(0,rad*0.95);c.closePath();c.fill();c.stroke();
-  }else if(st.id===10){
-    c.save();c.rotate(time*2.5);c.fillRect(-rad*0.85,-rad*0.85,rad*1.7,rad*1.7);c.strokeRect(-rad*0.85,-rad*0.85,rad*1.7,rad*1.7);c.restore();
-  }else{
-    if(e.kind==='scout'){
-      c.beginPath();c.moveTo(rad*1.25,0);c.lineTo(-rad,-rad*0.85);c.lineTo(-rad*0.45,0);c.lineTo(-rad,rad*0.85);c.closePath();c.fill();c.stroke();
-    }else if(e.kind==='heavy'){
-      c.beginPath();
-      for(let i=0;i<6;i++){const a=i*Math.PI/3;const px=Math.cos(a)*rad,py=Math.sin(a)*rad;if(i===0)c.moveTo(px,py);else c.lineTo(px,py);}
-      c.closePath();c.fill();c.stroke();
-    }else{
-      c.beginPath();c.arc(0,0,rad,0,Math.PI*2);c.fill();c.stroke();
+
+  if(st.id===1){
+    // 1탄: 달빛 숲 정령 (잎사귀 귀 & 덩굴 몸체)
+    c.beginPath();c.ellipse(0,0,rad*0.95,rad*0.85,0,0,Math.PI*2);c.fill();c.stroke();
+    c.fillStyle=hit?'#fff':'#4d7c0f';
+    c.beginPath();c.moveTo(-rad*0.4,-rad*0.5);c.quadraticCurveTo(-rad*1.1,-rad*1.1,-rad*0.2,-rad*1.05);c.closePath();c.fill();c.stroke();
+    c.beginPath();c.moveTo(-rad*0.4,rad*0.5);c.quadraticCurveTo(-rad*1.1,rad*1.1,-rad*0.2,rad*1.05);c.closePath();c.fill();c.stroke();
+    c.fillStyle=hit?'#fff':'#bef264';c.beginPath();c.arc(-rad*0.25,0,rad*0.35,0,Math.PI*2);c.fill();
+  }else if(st.id===2){
+    // 2탄: 수정 협곡 (뾰족한 크리스탈 파편)
+    c.beginPath();
+    c.moveTo(rad*1.25,0);c.lineTo(rad*0.2,-rad*0.95);c.lineTo(-rad*0.95,-rad*0.45);
+    c.lineTo(-rad*1.1,0);c.lineTo(-rad*0.95,rad*0.45);c.lineTo(rad*0.2,rad*0.95);
+    c.closePath();c.fill();c.stroke();
+    c.fillStyle='rgba(255,255,255,0.45)';
+    c.beginPath();c.moveTo(rad*0.9,0);c.lineTo(rad*0.15,-rad*0.55);c.lineTo(-rad*0.45,0);c.closePath();c.fill();
+  }else if(st.id===3){
+    // 3탄: 별무리 유적 (회전하는 고대 룬 고리)
+    c.save();c.rotate(time*2.6);
+    c.strokeStyle=hit?'#fff':'#c084fc';c.lineWidth=2.5;
+    c.beginPath();c.arc(0,0,rad*0.95,0,Math.PI*2);c.stroke();
+    for(let i=0;i<4;i++){const a=i*Math.PI/2;c.fillStyle=hit?'#fff':'#e9d5ff';c.fillRect(Math.cos(a)*rad*0.78-2,Math.sin(a)*rad*0.78-2,4,4);}
+    c.restore();
+    c.fillStyle=col;c.beginPath();c.arc(0,0,rad*0.58,0,Math.PI*2);c.fill();c.stroke();
+  }else if(st.id===4){
+    // 4탄: 혜성 분화구 (불타는 혜성 꼬리)
+    c.fillStyle=hit?'#fff':'#f97316';
+    c.beginPath();c.moveTo(-rad*0.2,-rad*0.75);c.lineTo(-rad*1.65,0);c.lineTo(-rad*0.2,rad*0.75);c.closePath();c.fill();
+    c.fillStyle=col;c.beginPath();c.arc(0,0,rad*0.9,0,Math.PI*2);c.fill();c.stroke();
+    c.fillStyle=hit?'#fff':'#fde047';c.beginPath();c.arc(rad*0.2,0,rad*0.4,0,Math.PI*2);c.fill();
+  }else if(st.id===5){
+    // 5탄: 은하수 성채 (기계 톱니 드론)
+    c.save();c.rotate(time*3.2);
+    c.beginPath();
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4;const r1=rad*1.05,r2=rad*0.72;
+      if(i===0)c.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);
+      else c.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);
+      c.lineTo(Math.cos(a+Math.PI/8)*r2,Math.sin(a+Math.PI/8)*r2);
     }
+    c.closePath();c.fill();c.stroke();
+    c.restore();
+    c.fillStyle='#0f172a';c.beginPath();c.arc(0,0,rad*0.45,0,Math.PI*2);c.fill();
+  }else if(st.id===6){
+    // 6탄: 태양풍 사막 (황금 스캐럽)
+    c.beginPath();c.ellipse(0,0,rad*1.08,rad*0.8,0,0,Math.PI*2);c.fill();c.stroke();
+    c.strokeStyle='#fef08a';c.lineWidth=1.5;
+    c.beginPath();c.moveTo(-rad*0.7,0);c.lineTo(rad*0.7,0);c.stroke();
+    c.fillStyle='#f59e0b';
+    c.beginPath();c.moveTo(rad*0.6,-rad*0.35);c.lineTo(rad*1.25,-rad*0.65);c.lineTo(rad*0.95,0);c.lineTo(rad*1.25,rad*0.65);c.lineTo(rad*0.6,rad*0.35);c.closePath();c.fill();
+  }else if(st.id===7){
+    // 7탄: 빙하 성운 (6각 얼음 결정)
+    c.save();c.rotate(time*1.5);
+    c.strokeStyle=hit?'#fff':'#67e8f9';c.lineWidth=2.6;
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*rad*1.12,Math.sin(a)*rad*1.12);c.stroke();}
+    c.restore();
+    c.fillStyle=col;c.beginPath();c.arc(0,0,rad*0.58,0,Math.PI*2);c.fill();c.stroke();
+  }else if(st.id===8){
+    // 8탄: 용암 행성 (갈라진 마그마 바위)
+    c.beginPath();
+    for(let i=0;i<7;i++){const a=i*(Math.PI*2/7);const rr=rad*(i%2===0?1.08:0.8);if(i===0)c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);else c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}
+    c.closePath();c.fill();c.stroke();
+    c.strokeStyle='#fde047';c.lineWidth=1.8;
+    c.beginPath();c.moveTo(-rad*0.5,-rad*0.3);c.lineTo(0,rad*0.1);c.lineTo(rad*0.5,-rad*0.2);c.stroke();
+  }else if(st.id===9){
+    // 9탄: 암흑 성단 (공허의 눈)
+    c.beginPath();c.moveTo(rad*1.15,0);c.quadraticCurveTo(0,-rad*1.15,-rad*1.05,0);c.quadraticCurveTo(0,rad*1.15,rad*1.15,0);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#090514';c.beginPath();c.ellipse(0,0,rad*0.42,rad*0.62,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#f0abfc';c.beginPath();c.arc(rad*0.12,0,rad*0.2,0,Math.PI*2);c.fill();
+  }else if(st.id===10){
+    // 10탄: 차원 균열 코어 (이중 회전 큐브)
+    c.save();c.rotate(time*2.6);c.fillRect(-rad*0.85,-rad*0.85,rad*1.7,rad*1.7);c.strokeRect(-rad*0.85,-rad*0.85,rad*1.7,rad*1.7);c.restore();
+    c.save();c.rotate(-time*3.4);c.strokeStyle='#5eead4';c.lineWidth=2;c.strokeRect(-rad*0.55,-rad*0.55,rad*1.1,rad*1.1);c.restore();
+  }else if(st.id===11){
+    // 11탄: 대파의 숲
+    c.fillStyle=hit?'#fff':'#ecfccb';c.fillRect(-rad*0.42,-rad*0.65,rad*0.84,rad*1.3);c.strokeRect(-rad*0.42,-rad*0.65,rad*0.84,rad*1.3);
+    c.fillStyle=hit?'#fff':'#65a30d';c.beginPath();c.moveTo(0,-rad*0.55);c.lineTo(rad*1.15,-rad*1.15);c.lineTo(rad*0.35,0);c.lineTo(rad*1.15,rad*1.15);c.lineTo(0,rad*0.55);c.closePath();c.fill();c.stroke();
+  }else if(st.id===12){
+    // 12탄: 수박의 농장
+    c.fillStyle=hit?'#fff':'#16a34a';c.beginPath();c.arc(0,0,rad,0,Math.PI*2);c.fill();c.stroke();
+    c.fillStyle=hit?'#fff':'#f43f5e';c.beginPath();c.arc(0,0,rad*0.74,0,Math.PI*2);c.fill();
+    c.fillStyle='#0f172a';c.fillRect(-4,-4,2.5,3.5);c.fillRect(3,2,2.5,3.5);c.fillRect(-1,4.5,2.5,3);
+  }else{
+    // 13탄: 고래의 폭풍 (하늘 고래)
+    c.fillStyle=hit?'#fff':'#0284c7';c.beginPath();c.ellipse(0,0,rad*1.22,rad*0.82,0,0,Math.PI*2);c.fill();c.stroke();
+    c.fillStyle='#38bdf8';c.beginPath();c.moveTo(-rad*0.9,0);c.lineTo(-rad*1.6,-rad*0.6);c.lineTo(-rad*1.32,0);c.lineTo(-rad*1.6,rad*0.6);c.closePath();c.fill();
+    c.fillStyle='#e0f2fe';c.beginPath();c.ellipse(rad*0.15,rad*0.35,rad*0.7,rad*0.26,0,0,Math.PI*2);c.fill();
   }
 
-  c.fillStyle=e.boss?'#fde047':'#f43f5e';
-  c.beginPath();c.arc(rad*0.38,-rad*0.26,e.boss?3.2:2.1,0,Math.PI*2);c.arc(rad*0.38,rad*0.26,e.boss?3.2:2.1,0,Math.PI*2);c.fill();
+  // 발광 안광 (공허의 눈 제외)
+  if(st.id!==9){
+    c.fillStyle=e.boss?'#fde047':'#f43f5e';
+    c.beginPath();c.arc(rad*0.36,-rad*0.26,e.boss?3.2:2.1,0,Math.PI*2);c.arc(rad*0.36,rad*0.26,e.boss?3.2:2.1,0,Math.PI*2);c.fill();
+  }
 
   c.restore();
 
-  const bw=e.boss?42:28, bh=e.boss?5:4;
+  const bw=e.boss?44:28, bh=e.boss?5:4;
   c.fillStyle='rgba(15,23,42,0.88)';c.fillRect(e.x-bw/2,e.y-rad-11,bw,bh);
   c.fillStyle=e.boss?'#f43f5e':'#4ecca3';
   c.fillRect(e.x-bw/2,e.y-rad-11,bw*Math.max(0,e.hp/e.maxHp),bh);
@@ -975,7 +1045,7 @@ function update(dt){
       addShockwave(t.x,t.y,t.color,effRange);
       inR.forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;triggerSynergyHit(t,tg,effDmg);});
     }else if(t.type==='whalePiercing'){
-      state.projs.push({linear:true,type:'whalePiercing',x:t.x,y:t.y,vx:Math.cos(t.angle)*300,vy:Math.sin(t.angle)*300,angle:t.angle,dmg:effDmg,radius:TILE*1.5,hitIds:new Set(),src:t});
+      state.projs.push({linear:true,type:'whalePiercing',x:t.x,y:t.y,vx:Math.cos(t.angle)*380,vy:Math.sin(t.angle)*380,angle:t.angle,dmg:effDmg,radius:TILE*1.5,hitIds:new Set(),src:t,wave:0});
     }else{
       const shots=(t.type==='multi')?2:(t.type==='missileSalvo'?4:1);
       for(let s=0;s<shots;s++){
@@ -989,6 +1059,10 @@ function update(dt){
     if(p.beam){p.life-=dt;if(p.life<=0)state.projs.splice(i,1);continue;}
     if(p.linear){
       p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.type==='whalePiercing'){
+        p.wave=(p.wave||0)+dt*12;
+        if(Math.random()<0.65)addParticles(p.x-Math.cos(p.angle)*34,p.y-Math.sin(p.angle)*34,'#7dd3fc',1);
+      }
       state.enemies.forEach(e=>{
         if(!p.hitIds.has(e.eid)&&Math.hypot(e.x-p.x,e.y-p.y)<=p.radius){
           p.hitIds.add(e.eid);e.hp-=p.dmg;e.hitFlash=.1;
@@ -1111,7 +1185,33 @@ function draw(time){
   });
   state.projs.forEach(p=>{
     if(p.beam){ctx.strokeStyle=p.color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(p.x1,p.y1);ctx.lineTo(p.x2,p.y2);ctx.stroke();}
-    else if(p.type==='whalePiercing'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.fillStyle='#0284c7';ctx.beginPath();ctx.ellipse(0,0,38,20,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+    else if(p.type==='whalePiercing'){
+      const sway=Math.sin((p.wave||0))*6;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.angle);
+      // 물결 파동 오라
+      ctx.strokeStyle='rgba(125,211,252,0.55)';ctx.lineWidth=3;
+      ctx.beginPath();ctx.ellipse(0,0,48,28,0,0,Math.PI*2);ctx.stroke();
+      // 꼬리지느러미 (헤엄치는 모션)
+      ctx.fillStyle='#0369a1';
+      ctx.beginPath();ctx.moveTo(-30,0);ctx.lineTo(-54,-18+sway);ctx.lineTo(-46,sway*0.4);ctx.lineTo(-54,18+sway);ctx.closePath();ctx.fill();
+      // 가슴지느러미
+      ctx.fillStyle='#0284c7';
+      ctx.beginPath();ctx.moveTo(2,-16);ctx.lineTo(-14,-32+sway*0.3);ctx.lineTo(-12,-12);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(2,16);ctx.lineTo(-14,32-sway*0.3);ctx.lineTo(-12,12);ctx.closePath();ctx.fill();
+      // 몸통
+      const wg=ctx.createLinearGradient(-34,-20,38,20);
+      wg.addColorStop(0,'#0c4a6e');wg.addColorStop(0.5,'#0284c7');wg.addColorStop(1,'#38bdf8');
+      ctx.fillStyle=wg;ctx.beginPath();ctx.ellipse(0,0,38,21,0,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='#bae6fd';ctx.lineWidth=1.8;ctx.stroke();
+      // 배 무늬
+      ctx.fillStyle='#e0f2fe';ctx.beginPath();ctx.ellipse(4,9,24,7,0,0,Math.PI*2);ctx.fill();
+      // 눈 & 반짝임
+      ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(21,-6,3.2,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(22,-7,1.2,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
     else{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,4.8,0,Math.PI*2);ctx.fill();}
   });
   state.parts.forEach(p=>{ctx.fillStyle=p.color;ctx.globalAlpha=Math.max(0,p.life*2);ctx.beginPath();ctx.arc(p.x,p.y,p.r||2.5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
