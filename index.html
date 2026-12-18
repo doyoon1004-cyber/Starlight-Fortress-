@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>별빛 요새 - STARLIGHT DEFENSE v2.1.0</title>
+<title>별빛 요새 - STARLIGHT DEFENSE v2.2.3</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="별빛 요새">
@@ -116,7 +116,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div>
         <h2 style="font-size:20px;font-weight:800;">✨ 시너지 도감 (<span id="codexProgress">0</span> / 253)</h2>
-        <p style="font-size:11px;color:var(--sub);margin-top:3px;">전장에서 두 포탑을 인접 배치하면 고유한 253종 시너지가 자동으로 발견되어 도감에 등록됩니다.</p>
+        <p style="font-size:11px;color:var(--sub);margin-top:3px;">전장에서 두 포탑을 인접 배치하면 뱀서 스타일 특수 무기 시너지 253종이 도감에 등록됩니다.</p>
       </div>
       <button class="btn" onclick="closeCodex()">✕ 닫기</button>
     </div>
@@ -130,7 +130,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div class="title-box">
         <div class="logo">✦</div>
-        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.1.0</span></h1><p>STARLIGHT DEFENSE · 메카닉 포탑 & 실시간 협동전</p></div>
+        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.2.3</span></h1><p>STARLIGHT DEFENSE · 메카닉 포탑 & 실시간 협동전</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -202,7 +202,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 <div class="header">
   <div class="title-box">
     <div class="logo">✦</div>
-    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.1.0</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
+    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.2.3</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
   </div>
   <div class="top-controls">
     <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -258,7 +258,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 </div>
 
 <script>
-const GAME_VERSION = '2.1.0';
+const GAME_VERSION = '2.2.3';
 
 // 최초 실행 1회 전체 진행사항 초기화
 if(!localStorage.getItem('sd_first_reset_done_v2')){
@@ -350,22 +350,47 @@ const TOWERS=[
 ];
 
 // ============================================================
-// 253종 고유 시너지 생성 (각 조합마다 이름/효과/수치 상이)
+// 253종 뱀파이어 서바이벌 스타일 특수 무기 시너지 생성
 // ============================================================
 const SYNERGY_MAP = new Map();
 function synKey(a,b){ return a<b ? `${a}+${b}` : `${b}+${a}`; }
 (function generateAllSynergies(){
-  const effectTypes=[
-    {type:'dmg', label:'화력', unit:'%', base:12, step:2, color:'#f43f5e'},
-    {type:'rate', label:'연사', unit:'%', base:10, step:2, color:'#38bdf8'},
-    {type:'range', label:'사거리', unit:'px', base:12, step:3, color:'#4ecca3'},
-    {type:'crit', label:'치명타율', unit:'%', base:8, step:2, color:'#fbbf24'},
-    {type:'slow', label:'빙결시간', unit:'초', base:0.3, step:0.1, color:'#22d3ee'},
-    {type:'poison', label:'독성피해', unit:'%', base:14, step:3, color:'#84cc16'},
-    {type:'gold', label:'처치골드', unit:'🪙', base:2, step:1, color:'#fde047'},
-    {type:'splash', label:'폭발범위', unit:'px', base:8, step:2, color:'#c084fc'}
-  ];
-  const titles=['공명','과충전','융합','증폭','동기화','가속','극대화','결속','연쇄','초월','방전','파동'];
+  function getElem(t){
+    if(t.id==='frost'||t.id==='gravity') return 'ice';
+    if(t.id==='tesla'||t.id==='emp'||t.id==='spark') return 'elec';
+    if(t.id==='poison') return 'poison';
+    if(t.id==='goldmine') return 'gold';
+    if(t.id==='vortex'||t.id==='meteor'||t.id==='nova') return 'gravity';
+    if(t.id==='laser'||t.id==='prism'||t.id==='sniper'||t.id==='sun') return 'beam';
+    if(t.id==='shrine'||t.id==='chrono') return 'buff';
+    if(t.isHidden) return 'hidden';
+    return 'kinetic';
+  }
+  function matchEvo(eA, eB, idx){
+    const pair=[eA,eB].sort().join('+');
+    if(pair==='beam+beam'||pair==='beam+kinetic'||pair==='beam+buff')
+      return {eff:'crossBeam', color:'#f43f5e', label:'십자 레이저', desc:'타격 시 가로·세로로 뻗는 십자 고출력 빔 발사'};
+    if(pair==='elec+elec'||pair==='elec+beam'||pair==='elec+ice'||pair==='elec+buff')
+      return {eff:'lightning', color:'#38bdf8', label:'낙뢰 폭풍', desc:'주변 적들에게 하늘에서 벼락을 내리꽂아 감전'};
+    if(pair==='ice+ice'||pair==='ice+beam'||pair==='ice+gravity'||pair==='ice+kinetic')
+      return {eff:'iceRain', color:'#7dd3fc', label:'얼음 창 비', desc:'피격 지점 주변에 얼음 파편을 쏟아 광역 둔화'};
+    if(pair==='gravity+gravity'||pair==='gravity+kinetic'||pair==='gravity+beam'||pair==='hidden+gravity')
+      return {eff:'orbital', color:'#a855f7', label:'회전 궤도 칼날', desc:'타격 지점 주위를 도는 에너지 오브로 연속 타격'};
+    if(pair==='poison+kinetic'||pair==='poison+gravity'||pair==='poison+elec'||pair==='poison+ice')
+      return {eff:'firePool', color:'#84cc16', label:'독성 화염 장판', desc:'바닥에 지속 피해를 입히는 맹독/화염 장판 생성'};
+    if(pair==='gold+kinetic'||pair==='gold+beam'||pair==='gold+elec'||pair==='gold+gravity'||pair==='gold+hidden')
+      return {eff:'shrapnel', color:'#fbbf24', label:'황금 산탄 파편', desc:'사방으로 8발 파편탄을 튕겨내고 추가 코인 획득'};
+    const fallback=[
+      {eff:'shrapnel', color:'#fb923c', label:'폭렬 산탄', desc:'명중 시 사방으로 파편 탄환 8발 발사'},
+      {eff:'orbital', color:'#c084fc', label:'성운 궤도구', desc:'회전하는 에너지 구체가 주변 적을 연속 타격'},
+      {eff:'crossBeam', color:'#2dd4bf', label:'차원 십자포', desc:'십자 방향으로 에너지 파동을 뻗어 관통'},
+      {eff:'lightning', color:'#22d3ee', label:'연쇄 벼락', desc:'무작위 적들에게 번개 기둥을 떨어뜨림'},
+      {eff:'firePool', color:'#ef4444', label:'작열 장판', desc:'타격 지점에 불타는 장판을 생성해 지속 피해'},
+      {eff:'iceRain', color:'#60a5fa', label:'서리 파편', desc:'넓은 범위에 차가운 파편을 터뜨려 둔화'}
+    ];
+    return fallback[idx%fallback.length];
+  }
+  const prefixes=['성운','심연','천둥','서리','화염','환영','궤도','차원','폭풍','섬광','각성','진화','절대','초신성','영원','파멸'];
   let idx=0;
   for(let i=0;i<TOWERS.length;i++){
     for(let j=i+1;j<TOWERS.length;j++){
@@ -373,20 +398,17 @@ function synKey(a,b){ return a<b ? `${a}+${b}` : `${b}+${a}`; }
       const a=TOWERS[i], b=TOWERS[j];
       const key=synKey(a.id,b.id);
       const isHidden=(a.isHidden||b.isHidden);
-      const eff=effectTypes[(idx + i*3 + j*5) % effectTypes.length];
-      const title=titles[(idx + i + j*2) % titles.length];
-      let val = eff.base + ((idx % 7) * eff.step) + (isHidden ? eff.step*2 : 0);
-      if(eff.type==='slow') val = Math.round(val*10)/10;
-      const bonusPct = eff.type==='dmg' ? val/100 : (isHidden?0.12:0.06);
+      const evo=matchEvo(getElem(a), getElem(b), idx);
+      const p=Math.min(0.75, (isHidden?0.42:0.22) + ((idx*7)%17)*0.015);
+      const radius=58 + ((idx*11)%42);
+      const count=3 + (idx%4);
+      const gold=3 + (idx%5);
       SYNERGY_MAP.set(key,{
-        id:idx,
-        key, aId:a.id, bId:b.id,
-        name:`#${idx} ${a.name.split(' ')[0]}×${b.name.split(' ')[0]} ${title}`,
-        effType:eff.type,
-        effVal:val,
-        desc:`${eff.label} +${val}${eff.unit} (고유 #${idx})`,
-        bonus:bonusPct,
-        color:isHidden?'#fbbf24':eff.color
+        id:idx, key, aId:a.id, bId:b.id, eff:evo.eff,
+        params:{p, radius, count, gold},
+        name:`#${idx} ${prefixes[idx%prefixes.length]} ${evo.label}`,
+        desc:`${Math.round(p*100)}% 발동 · ${evo.desc}`,
+        color:isHidden?'#fbbf24':evo.color
       });
     }
   }
@@ -437,9 +459,46 @@ function renderCodex(){
   });
 }
 
+function triggerSynergyHit(src, tg, dmg){
+  if(!src||!src.synList||src.synList.length===0)return;
+  src.synList.forEach(syn=>{
+    const {eff, params:pr, color}=syn;
+    if(Math.random()>pr.p)return;
+    if(eff==='crossBeam'){
+      state.projs.push({beam:true,x1:0,y1:tg.y,x2:canvas.width,y2:tg.y,life:.18,color});
+      state.projs.push({beam:true,x1:tg.x,y1:0,x2:tg.x,y2:canvas.height,life:.18,color});
+      state.enemies.forEach(e=>{if(Math.abs(e.x-tg.x)<22||Math.abs(e.y-tg.y)<22){e.hp-=dmg*0.75;e.hitFlash=.08;}});
+    }else if(eff==='lightning'){
+      const targets=state.enemies.slice().sort(()=>Math.random()-0.5).slice(0,Math.min(pr.count,5));
+      targets.forEach(e=>{
+        e.hp-=dmg*0.9;e.hitFlash=.1;e.stun=Math.max(e.stun||0,0.4);
+        state.projs.push({beam:true,x1:e.x,y1:0,x2:e.x,y2:e.y,life:.16,color});
+        addShockwave(e.x,e.y,color,38);
+      });
+    }else if(eff==='iceRain'){
+      addShockwave(tg.x,tg.y,color,pr.radius);
+      state.enemies.forEach(e=>{if(Math.hypot(e.x-tg.x,e.y-tg.y)<=pr.radius){e.hp-=dmg*0.6;e.slow=Math.max(e.slow||0,2.5);}});
+      addParticles(tg.x,tg.y,color,12);
+    }else if(eff==='orbital'){
+      addShockwave(tg.x,tg.y,color,pr.radius);
+      for(let k=0;k<6;k++){const a=(k*Math.PI/3)+(performance.now()/180);addParticles(tg.x+Math.cos(a)*36,tg.y+Math.sin(a)*36,color,3);}
+      state.enemies.forEach(e=>{if(Math.hypot(e.x-tg.x,e.y-tg.y)<=pr.radius)e.hp-=dmg*0.85;});
+    }else if(eff==='firePool'){
+      addShockwave(tg.x,tg.y,color,pr.radius);
+      state.enemies.forEach(e=>{if(Math.hypot(e.x-tg.x,e.y-tg.y)<=pr.radius){e.hp-=dmg*0.45;e.poison=Math.max(e.poison||0,3.5);}});
+    }else if(eff==='shrapnel'){
+      for(let k=0;k<8;k++){
+        const a=k*(Math.PI/4);
+        state.projs.push({linear:true,type:'shrapnel',x:tg.x,y:tg.y,vx:Math.cos(a)*340,vy:Math.sin(a)*340,angle:a,dmg:dmg*0.5,radius:18,hitIds:new Set([tg.eid]),color});
+      }
+      if(!save.isDev){state.coins+=pr.gold;state.normalCoins=state.coins;}
+    }
+  });
+}
+
 function recomputeSynergies(){
   state.synergyLinks=[];
-  state.towers.forEach(t=>{t.synBonus=0;t.synRate=0;t.synRange=0;t.synCrit=0;t.synSlow=0;t.synGold=0;t.synList=[];});
+  state.towers.forEach(t=>{t.synList=[];});
   for(let i=0;i<state.towers.length;i++){
     for(let j=i+1;j<state.towers.length;j++){
       const a=state.towers[i], b=state.towers[j];
@@ -447,12 +506,6 @@ function recomputeSynergies(){
         const key=synKey(a.id,b.id);
         const syn=SYNERGY_MAP.get(key);
         if(syn){
-          a.synBonus+=syn.bonus; b.synBonus+=syn.bonus;
-          if(syn.effType==='rate'){a.synRate+=syn.effVal/100;b.synRate+=syn.effVal/100;}
-          if(syn.effType==='range'){a.synRange+=syn.effVal;b.synRange+=syn.effVal;}
-          if(syn.effType==='crit'){a.synCrit+=syn.effVal/100;b.synCrit+=syn.effVal/100;}
-          if(syn.effType==='slow'){a.synSlow+=syn.effVal;b.synSlow+=syn.effVal;}
-          if(syn.effType==='gold'){a.synGold+=syn.effVal;b.synGold+=syn.effVal;}
           a.synList.push(syn); b.synList.push(syn);
           state.synergyLinks.push({a,b,syn});
           if(!save.discoveredSynergies.includes(key)){
@@ -528,7 +581,6 @@ function drawEnemyGraphic(c, e, st, time){
   const col=hit?'#ffffff':(e.slow>0?'#38bdf8':(e.stun>0?'#facc15':(e.poison>0?'#a3e635':st.enemyColors[e.boss?2:(e.kind==='heavy'?1:0)])));
   c.save();
   c.translate(e.x,e.y);
-  // 그림자
   c.fillStyle='rgba(0,0,0,0.45)';
   c.beginPath();c.ellipse(0,rad*0.72,rad*0.95,rad*0.42,0,0,Math.PI*2);c.fill();
 
@@ -543,25 +595,24 @@ function drawEnemyGraphic(c, e, st, time){
     c.restore();
   }
 
-  // 스테이지별 고유 적 외형
   c.fillStyle=col;
   c.strokeStyle='#0f172a';
   c.lineWidth=1.8;
-  if(st.id===11){ // 대파의 숲
+  if(st.id===11){
     c.fillStyle=hit?'#fff':'#ecfccb';c.fillRect(-rad*0.4,-rad*0.6,rad*0.8,rad*1.2);
     c.fillStyle=hit?'#fff':'#65a30d';c.beginPath();c.moveTo(0,-rad*0.5);c.lineTo(rad,-rad*1.1);c.lineTo(rad*0.3,0);c.lineTo(rad,rad*1.1);c.lineTo(0,rad*0.5);c.closePath();c.fill();
-  }else if(st.id===12){ // 수박의 농장
+  }else if(st.id===12){
     c.fillStyle=hit?'#fff':'#16a34a';c.beginPath();c.arc(0,0,rad,0,Math.PI*2);c.fill();c.stroke();
     c.fillStyle=hit?'#fff':'#f43f5e';c.beginPath();c.arc(0,0,rad*0.72,0,Math.PI*2);c.fill();
     c.fillStyle='#0f172a';c.fillRect(-3,-4,2,3);c.fillRect(3,2,2,3);c.fillRect(-1,4,2,2);
-  }else if(st.id===13){ // 고래의 폭풍
+  }else if(st.id===13){
     c.fillStyle=hit?'#fff':'#0284c7';c.beginPath();c.ellipse(0,0,rad*1.2,rad*0.82,0,0,Math.PI*2);c.fill();c.stroke();
     c.fillStyle='#38bdf8';c.beginPath();c.moveTo(-rad*0.9,0);c.lineTo(-rad*1.55,-rad*0.55);c.lineTo(-rad*1.3,0);c.lineTo(-rad*1.55,rad*0.55);c.closePath();c.fill();
-  }else if(st.id===2||st.id===7){ // 수정 / 빙하 다이아몬드
+  }else if(st.id===2||st.id===7){
     c.beginPath();c.moveTo(rad*1.15,0);c.lineTo(0,-rad*0.95);c.lineTo(-rad,0);c.lineTo(0,rad*0.95);c.closePath();c.fill();c.stroke();
-  }else if(st.id===10){ // 차원 큐브
+  }else if(st.id===10){
     c.save();c.rotate(time*2.5);c.fillRect(-rad*0.85,-rad*0.85,rad*1.7,rad*1.7);c.strokeRect(-rad*0.85,-rad*0.85,rad*1.7,rad*1.7);c.restore();
-  }else{ // 기본 정찰/전사/중갑/보스
+  }else{
     if(e.kind==='scout'){
       c.beginPath();c.moveTo(rad*1.25,0);c.lineTo(-rad,-rad*0.85);c.lineTo(-rad*0.45,0);c.lineTo(-rad,rad*0.85);c.closePath();c.fill();c.stroke();
     }else if(e.kind==='heavy'){
@@ -573,13 +624,11 @@ function drawEnemyGraphic(c, e, st, time){
     }
   }
 
-  // 발광 안광
   c.fillStyle=e.boss?'#fde047':'#f43f5e';
   c.beginPath();c.arc(rad*0.38,-rad*0.26,e.boss?3.2:2.1,0,Math.PI*2);c.arc(rad*0.38,rad*0.26,e.boss?3.2:2.1,0,Math.PI*2);c.fill();
 
   c.restore();
 
-  // 체력바
   const bw=e.boss?42:28, bh=e.boss?5:4;
   c.fillStyle='rgba(15,23,42,0.88)';c.fillRect(e.x-bw/2,e.y-rad-11,bw,bh);
   c.fillStyle=e.boss?'#f43f5e':'#4ecca3';
@@ -764,7 +813,7 @@ function placeTowerDirect(c,r,tid,broadcast=true){
   const sp=TOWERS.find(x=>x.id===tid);if(!sp)return;
   if(!save.isDev&&state.coins<sp.cost)return addFloatText(c*TILE+TILE/2,r*TILE+TILE/2,'코인이 부족합니다!','#fbbf24');
   if(!save.isDev){state.coins-=sp.cost;state.normalCoins=state.coins;}
-  const tw={c,r,x:c*TILE+TILE/2,y:r*TILE+TILE/2,...sp,invested:sp.cost,lvl:1,cd:0,angle:0,recoil:0,synBonus:0,synRate:0,synRange:0,synCrit:0,synSlow:0,synGold:0,synList:[]};
+  const tw={c,r,x:c*TILE+TILE/2,y:r*TILE+TILE/2,...sp,invested:sp.cost,lvl:1,cd:0,angle:0,recoil:0,synList:[]};
   state.towers.push(tw);inspected=tw;
   recomputeSynergies();
   addParticles(tw.x,tw.y,sp.color,14);addShockwave(tw.x,tw.y,sp.color,44);
@@ -842,13 +891,12 @@ function updateUI(){
   const ic=document.getElementById('inspectorCard');
   if(inspected){
     const uc=Math.round(inspected.cost*.8*inspected.lvl),sc=Math.round(inspected.invested*.7),mx=inspected.lvl>=4;
-    const bonusTxt=inspected.synBonus>0?` (+${Math.round(inspected.synBonus*100)}% 시너지)`:'';
     const synHtml=(inspected.synList||[]).slice(0,2).map(s=>`<div style="font-size:10px;color:${s.color};margin-top:2px;">• ${s.name}: ${s.desc}</div>`).join('');
     ic.innerHTML=`<div class="card-title"><span>🎯 ${inspected.name}</span><span style="color:var(--mint)">Lv.${inspected.lvl}</span></div>
-      <div style="font-size:11px;color:var(--sub);">화력: <strong style="color:#fff">${Math.round(inspected.dmg*(1+inspected.synBonus)).toLocaleString()}</strong>${bonusTxt}</div>${synHtml}
+      <div style="font-size:11px;color:var(--sub);">화력: <strong style="color:#fff">${Math.round(inspected.dmg).toLocaleString()}</strong></div>${synHtml}
       <div class="upg-actions"><button class="btn-upg" ${mx||(!save.isDev&&state.coins<uc)?'disabled':''} onclick="upgradeTower()">${mx?'최대 레벨':`강화 (${uc}🪙)`}</button><button class="btn-sell" onclick="sellTower()">판매 (+${sc}🪙)</button></div>`;
   }else{
-    ic.innerHTML=`<div class="card-title">조작 안내</div><div style="font-size:11px;color:var(--sub);line-height:1.55;">🖱️ 빈 칸 클릭: 포탑 배치 · 설치된 포탑 클릭: 강화/판매<br>✨ 인접 배치 시 253종 고유 시너지 자동 발동 & 도감 등록</div>`;
+    ic.innerHTML=`<div class="card-title">조작 안내</div><div style="font-size:11px;color:var(--sub);line-height:1.55;">🖱️ 빈 칸 클릭: 포탑 배치 · 설치된 포탑 클릭: 강화/판매<br>✨ 인접 배치 시 253종 뱀서 스타일 시너지 자동 발동</div>`;
   }
 }
 
@@ -904,7 +952,7 @@ function update(dt){
 
   state.towers.forEach(t=>{
     if(t.type==='buff'||t.type==='chronoBuff')return;
-    let rateBuff=1+(t.synRate||0), rangeBuff=(t.synRange||0);
+    let rateBuff=1, rangeBuff=0;
     state.towers.forEach(b=>{
       if((b.type==='buff'||b.type==='chronoBuff')&&Math.hypot(b.x-t.x,b.y-t.y)<=b.range){
         rateBuff+=b.type==='chronoBuff'?0.3:0.25;
@@ -916,22 +964,22 @@ function update(dt){
     const inR=state.enemies.filter(e=>Math.hypot(e.x-t.x,e.y-t.y)<=effRange);
     if(!inR.length||t.cd>0)return;
     t.cd=t.rate/rateBuff;t.angle=Math.atan2(inR[0].y-t.y,inR[0].x-t.x);t.recoil=1;
-    let effDmg=t.dmg*(1+(t.synBonus||0));
-    if(Math.random()<(t.type==='crit'?0.35:0)+(t.synCrit||0))effDmg*=1.85;
+    let effDmg=t.dmg;
+    if(Math.random()<(t.type==='crit'?0.35:0))effDmg*=1.85;
 
     if(t.type==='laser'||t.type==='multiLaser'){
-      inR.slice(0,t.type==='multiLaser'?3:1).forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;addParticles(tg.x,tg.y,t.color,5);state.projs.push({beam:true,x1:t.x,y1:t.y,x2:tg.x,y2:tg.y,life:.16,color:t.color});});
+      inR.slice(0,t.type==='multiLaser'?3:1).forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;addParticles(tg.x,tg.y,t.color,5);state.projs.push({beam:true,x1:t.x,y1:t.y,x2:tg.x,y2:tg.y,life:.16,color:t.color});triggerSynergyHit(t,tg,effDmg);});
     }else if(t.type==='chain'){
-      inR.slice(0,4).forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;state.projs.push({beam:true,x1:t.x,y1:t.y,x2:tg.x,y2:tg.y,life:.12,color:t.color});});
+      inR.slice(0,4).forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;state.projs.push({beam:true,x1:t.x,y1:t.y,x2:tg.x,y2:tg.y,life:.12,color:t.color});triggerSynergyHit(t,tg,effDmg);});
     }else if(t.type==='aura'){
       addShockwave(t.x,t.y,t.color,effRange);
-      inR.forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;});
+      inR.forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;triggerSynergyHit(t,tg,effDmg);});
     }else if(t.type==='whalePiercing'){
-      state.projs.push({linear:true,type:'whalePiercing',x:t.x,y:t.y,vx:Math.cos(t.angle)*300,vy:Math.sin(t.angle)*300,angle:t.angle,dmg:effDmg,radius:TILE*1.5,hitIds:new Set()});
+      state.projs.push({linear:true,type:'whalePiercing',x:t.x,y:t.y,vx:Math.cos(t.angle)*300,vy:Math.sin(t.angle)*300,angle:t.angle,dmg:effDmg,radius:TILE*1.5,hitIds:new Set(),src:t});
     }else{
       const shots=(t.type==='multi')?2:(t.type==='missileSalvo'?4:1);
       for(let s=0;s<shots;s++){
-        state.projs.push({x:t.x,y:t.y,tg:inR[s%inR.length],dmg:effDmg,color:t.color,type:t.type,synSlow:t.synSlow||0,synGold:t.synGold||0});
+        state.projs.push({x:t.x,y:t.y,tg:inR[s%inR.length],dmg:effDmg,color:t.color,type:t.type,src:t});
       }
     }
   });
@@ -941,7 +989,14 @@ function update(dt){
     if(p.beam){p.life-=dt;if(p.life<=0)state.projs.splice(i,1);continue;}
     if(p.linear){
       p.x+=p.vx*dt;p.y+=p.vy*dt;
-      state.enemies.forEach(e=>{if(!p.hitIds.has(e.eid)&&Math.hypot(e.x-p.x,e.y-p.y)<=p.radius){p.hitIds.add(e.eid);e.hp-=p.dmg;e.hitFlash=.1;e.slow=2.0;addParticles(e.x,e.y,'#38bdf8',8);}});
+      state.enemies.forEach(e=>{
+        if(!p.hitIds.has(e.eid)&&Math.hypot(e.x-p.x,e.y-p.y)<=p.radius){
+          p.hitIds.add(e.eid);e.hp-=p.dmg;e.hitFlash=.1;
+          if(p.type==='whalePiercing')e.slow=2.0;
+          addParticles(e.x,e.y,p.color||'#38bdf8',6);
+          if(p.src)triggerSynergyHit(p.src,e,p.dmg);
+        }
+      });
       if(p.x<-140||p.x>canvas.width+140||p.y<-140||p.y>canvas.height+140)state.projs.splice(i,1);
       continue;
     }
@@ -953,11 +1008,12 @@ function update(dt){
         state.enemies.forEach(e=>{if(Math.hypot(e.x-p.tg.x,e.y-p.tg.y)<=(p.type==='meteor'?85:62)){e.hp-=p.dmg;e.hitFlash=.08;}});
       }else{
         p.tg.hp-=p.dmg;p.tg.hitFlash=.08;
-        if(p.type==='slow'||p.type==='heavySlow')p.tg.slow=2.2+(p.synSlow||0);
+        if(p.type==='slow'||p.type==='heavySlow')p.tg.slow=2.2;
         if(p.type==='poison')p.tg.poison=3.0;
         if(p.type==='stun')p.tg.stun=1.1;
-        if(p.type==='goldShot'&&!save.isDev){state.coins+=4+(p.synGold||0);state.normalCoins=state.coins;}
+        if(p.type==='goldShot'&&!save.isDev){state.coins+=4;state.normalCoins=state.coins;}
       }
+      if(p.src)triggerSynergyHit(p.src,p.tg,p.dmg);
       addParticles(p.tg.x,p.tg.y,p.color,5);state.projs.splice(i,1);
     }else{p.x+=(p.tg.x-p.x)/d*420*dt;p.y+=(p.tg.y-p.y)/d*420*dt;}
   }
@@ -1005,7 +1061,6 @@ function draw(time){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   const st=STAGES[curStageId-1];
 
-  // 체커보드 & 입체 베벨 타일 바닥
   for(let c=0;c<COLS;c++)for(let r=0;r<ROWS;r++){
     const x=c*TILE,y=r*TILE,k=`${c},${r}`,isPath=state.pathSet.has(k);
     const grad=ctx.createLinearGradient(x,y,x,y+TILE);
@@ -1029,7 +1084,6 @@ function draw(time){
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
   });
 
-  // 배치 호버 타일 + 공격 범위 원 표시
   if(hoverTile){
     const blocked=state.pathSet.has(`${hoverTile.c},${hoverTile.r}`)||state.trees.has(`${hoverTile.c},${hoverTile.r}`);
     const hx=hoverTile.c*TILE+TILE/2, hy=hoverTile.r*TILE+TILE/2;
@@ -1043,11 +1097,9 @@ function draw(time){
     }
   }
 
-  // 선택된 포탑 공격 범위 원 표시
   if(inspected&&inspected.range<9000){
-    const er=inspected.range+(inspected.synRange||0);
     ctx.save();ctx.strokeStyle=inspected.color;ctx.globalAlpha=0.55;ctx.lineWidth=2;ctx.setLineDash([6,4]);
-    ctx.beginPath();ctx.arc(inspected.x,inspected.y,er,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(inspected.x,inspected.y,inspected.range,0,Math.PI*2);ctx.stroke();
     ctx.fillStyle=inspected.color;ctx.globalAlpha=0.08;ctx.fill();ctx.restore();
   }
 
