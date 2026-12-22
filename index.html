@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>별빛 요새 - STARLIGHT DEFENSE v3.0.1</title>
+<title>별빛 요새 - STARLIGHT DEFENSE v3.0.2</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="별빛 요새">
@@ -149,7 +149,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div class="title-box">
         <div class="logo">✦</div>
-        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v3.0.1</span></h1><p>STARLIGHT DEFENSE · 각성→초월→신화→불멸→승천/타락→천사/악마</p></div>
+        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v3.0.2</span></h1><p>STARLIGHT DEFENSE · 각성→초월→신화→불멸→승천/타락→천사/악마</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -221,7 +221,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 <div class="header">
   <div class="title-box">
     <div class="logo">✦</div>
-    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v3.0.1</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
+    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v3.0.2</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
   </div>
   <div class="top-controls">
     <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -276,7 +276,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 </div>
 
 <script>
-const GAME_VERSION = '3.0.1';
+const GAME_VERSION = '3.0.2';
 const AWAKEN_COST = 200;
 const TRANSCEND_COST = 400;
 const MYTHIC_COST = 600;
@@ -448,7 +448,8 @@ function recomputeSynergies(){
         const syn=SYNERGY_MAP.get(key);
         if(syn){
           a.synBonus+=syn.bonus; b.synBonus+=syn.bonus;
-          a.synList.push(syn); b.synList.push(syn);
+          if(!a.synList.includes(syn))a.synList.push(syn);
+          if(!b.synList.includes(syn))b.synList.push(syn);
           state.synergyLinks.push({a,b,syn});
           if(!save.discoveredSynergies.includes(key)){
             save.discoveredSynergies.push(key);
@@ -815,10 +816,11 @@ function updateUI(){
   if(inspected){
     const uc=Math.round(inspected.cost*.8*inspected.lvl),sc=Math.round(inspected.invested*.7),mx=inspected.lvl>=4;
     const bonusTxt=inspected.synBonus>0?` (+${Math.round(inspected.synBonus*100)}% 시너지)`:'';
+    const synHtml=(inspected.synList||[]).slice(0,3).map(s=>`<div style="font-size:10px;color:${s.color};margin-top:2px;">• ${s.name}: ${s.desc}</div>`).join('');
     const tag=inspected.angel?'👼 ':inspected.demon?'👹 ':inspected.ascended?'✨ ':inspected.corrupted?'😈 ':inspected.immortal?'♾️ ':inspected.mythic?'🔥 ':inspected.transcended?'🌟 ':inspected.awakened?'⚡ ':'';
     const ultHtml=inspected.awakened?`<div style="font-size:10px;color:#fde047;margin-top:3px;">${tag}궁극기: ${inspected.ultName} (${inspected.ultCd}초)</div>`:'';
     ic.innerHTML=`<div class="card-title"><span>🎯 ${tag}${inspected.name}</span><span style="color:var(--mint)">Lv.${inspected.lvl}</span></div>
-      <div style="font-size:11px;color:var(--sub);">화력: <strong style="color:#fff">${Math.round(inspected.dmg*(1+inspected.synBonus)).toLocaleString()}</strong>${bonusTxt}</div>${ultHtml}
+      <div style="font-size:11px;color:var(--sub);">화력: <strong style="color:#fff">${Math.round(inspected.dmg*(1+inspected.synBonus)).toLocaleString()}</strong>${bonusTxt}</div>${ultHtml}${synHtml}
       <div class="upg-actions"><button class="btn-upg" ${mx||(!save.isDev&&state.coins<uc)?'disabled':''} onclick="upgradeTower()">${mx?'최대 레벨':`강화 (${uc}🪙)`}</button><button class="btn-sell" onclick="sellTower()">판매 (+${sc}🪙)</button></div>`;
   }else{
     ic.innerHTML=`<div class="card-title">조작 안내</div><div style="font-size:11px;color:var(--sub);line-height:1.55;">🖱️ 빈 칸 클릭: 포탑 배치 · 설치된 포탑 클릭: 강화/판매<br>⚡ 각성 → 🌟 초월 → 🔥 신화 → ♾️ 불멸 → ✨ 승천/😈 타락 → 👼 천사/👹 악마</div>`;
@@ -883,8 +885,8 @@ function update(dt){
     if(t.type==='crit'&&Math.random()<0.35)effDmg*=1.85;
 
     if(t.type==='laser'||t.type==='multiLaser'){inR.slice(0,t.type==='multiLaser'?3:1).forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;triggerSynergyHit(t,tg,effDmg);state.projs.push({beam:true,x1:t.x,y1:t.y,x2:tg.x,y2:tg.y,life:.16,color:t.color});});}
-    else if(t.type==='chain'){inR.slice(0,4).forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;state.projs.push({beam:true,x1:t.x,y1:t.y,x2:tg.x,y2:tg.y,life:.12,color:t.color});});}
-    else if(t.type==='aura'){addShockwave(t.x,t.y,t.color,effRange);inR.forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;});}
+    else if(t.type==='chain'){inR.slice(0,4).forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;triggerSynergyHit(t,tg,effDmg);state.projs.push({beam:true,x1:t.x,y1:t.y,x2:tg.x,y2:tg.y,life:.12,color:t.color});});}
+    else if(t.type==='aura'){addShockwave(t.x,t.y,t.color,effRange);inR.forEach(tg=>{tg.hp-=effDmg;tg.hitFlash=.08;triggerSynergyHit(t,tg,effDmg);});}
     else if(t.type==='whalePiercing'){state.projs.push({linear:true,type:'whalePiercing',x:t.x,y:t.y,vx:Math.cos(t.angle)*380,vy:Math.sin(t.angle)*380,angle:t.angle,dmg:effDmg,radius:TILE*1.5,hitIds:new Set()});}
     else{const shots=(t.type==='multi')?2:(t.type==='missileSalvo'?4:1);for(let s=0;s<shots;s++)state.projs.push({src:t,x:t.x,y:t.y,tg:inR[s%inR.length],dmg:effDmg,color:t.color,type:t.type});}
   });
@@ -959,8 +961,29 @@ function draw(time){
   state.synergyLinks.forEach(({a,b,syn})=>{ctx.save();ctx.strokeStyle=syn.color;ctx.globalAlpha=0.65;ctx.lineWidth=2.5;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();});
   if(hoverTile){
     const blocked=state.pathSet.has(`${hoverTile.c},${hoverTile.r}`)||state.trees.has(`${hoverTile.c},${hoverTile.r}`);
+    const hx=hoverTile.c*TILE+TILE/2, hy=hoverTile.r*TILE+TILE/2;
     ctx.fillStyle=blocked?'rgba(244,63,94,.2)':'rgba(78,204,163,.16)';
     ctx.fillRect(hoverTile.c*TILE+2,hoverTile.r*TILE+2,TILE-4,TILE-4);
+    const sp=TOWERS.find(x=>x.id===selTowerId);
+    if(sp&&!blocked){
+      if(sp.range>=9000){
+        ctx.save();ctx.strokeStyle='#38bdf8';ctx.globalAlpha=0.45;ctx.lineWidth=3;ctx.strokeRect(4,4,canvas.width-8,canvas.height-8);ctx.restore();
+      }else{
+        const er=sp.range+(isTowerAngel(sp.id)?360:(isTowerDemon(sp.id)?120:(isTowerAscended(sp.id)?260:(isTowerCorrupted(sp.id)?80:(isTowerImmortal(sp.id)?140:(isTowerMythic(sp.id)?100:(isTowerTranscended(sp.id)?65:(isTowerAwakened(sp.id)?35:0))))))));
+        ctx.save();ctx.strokeStyle=sp.color;ctx.globalAlpha=0.55;ctx.lineWidth=2;ctx.setLineDash([6,4]);
+        ctx.beginPath();ctx.arc(hx,hy,er,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle=sp.color;ctx.globalAlpha=0.09;ctx.fill();ctx.restore();
+      }
+    }
+  }
+  if(inspected){
+    if(inspected.range>=9000){
+      ctx.save();ctx.strokeStyle='#38bdf8';ctx.globalAlpha=0.55;ctx.lineWidth=3;ctx.strokeRect(4,4,canvas.width-8,canvas.height-8);ctx.restore();
+    }else{
+      ctx.save();ctx.strokeStyle=inspected.angel?'#fff':(inspected.demon?'#ef4444':inspected.color);ctx.globalAlpha=0.6;ctx.lineWidth=2;ctx.setLineDash([6,4]);
+      ctx.beginPath();ctx.arc(inspected.x,inspected.y,inspected.range,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle=inspected.color;ctx.globalAlpha=0.1;ctx.fill();ctx.restore();
+    }
   }
   state.towers.forEach(t=>{ctx.save();ctx.translate(t.x,t.y);drawTurretGraphic(ctx,t,t.angle,t.recoil||0,t.lvl,time);ctx.restore();});
   state.enemies.forEach(e=>drawEnemyGraphic(ctx,e,st,time));
