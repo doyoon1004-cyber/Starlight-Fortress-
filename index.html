@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>별빛 요새 - STARLIGHT DEFENSE v3.0.0</title>
+<title>별빛 요새 - STARLIGHT DEFENSE v3.0.1</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="별빛 요새">
@@ -149,7 +149,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div class="title-box">
         <div class="logo">✦</div>
-        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v3.0.0</span></h1><p>STARLIGHT DEFENSE · 각성→초월→신화→불멸→승천/타락→천사/악마</p></div>
+        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v3.0.1</span></h1><p>STARLIGHT DEFENSE · 각성→초월→신화→불멸→승천/타락→천사/악마</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -221,7 +221,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 <div class="header">
   <div class="title-box">
     <div class="logo">✦</div>
-    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v3.0.0</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
+    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v3.0.1</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
   </div>
   <div class="top-controls">
     <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -276,7 +276,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 </div>
 
 <script>
-const GAME_VERSION = '3.0.0';
+const GAME_VERSION = '3.0.1';
 const AWAKEN_COST = 200;
 const TRANSCEND_COST = 400;
 const MYTHIC_COST = 600;
@@ -306,19 +306,19 @@ initStars();addEventListener('resize',initStars);
 const COLS=15,ROWS=9,TILE=760/COLS;
 
 const STAGES=[
-  {id:1,name:'달빛 숲 전장',waves:6,coins:160,hp:5,reward:30,tileTop:'#1b263b',tileBot:'#111827',pathTop:'#786458',pathBot:'#57473e',tree:'#2d6a4f',treeLight:'#52b788',enemyColors:['#84cc16','#4d7c0f','#365314'],pts:[{c:0,r:4},{c:2,r:4},{c:2,r:2},{c:5,r:2},{c:5,r:6},{c:9,r:6},{c:9,r:3},{c:12,r:3},{c:12,r:5},{c:14,r:5}],bossHp:10000},
-  {id:2,name:'수정 협곡',waves:7,coins:185,hp:5,reward:45,tileTop:'#1e2242',tileBot:'#13162b',pathTop:'#635985',pathBot:'#443c68',tree:'#0284c7',treeLight:'#38bdf8',enemyColors:['#7dd3fc','#38bdf8','#0369a1'],pts:[{c:0,r:1},{c:12,r:1},{c:12,r:4},{c:2,r:4},{c:2,r:7},{c:14,r:7}],bossHp:32000},
-  {id:3,name:'별무리 유적',waves:8,coins:210,hp:5,reward:60,tileTop:'#261f38',tileBot:'#171224',pathTop:'#82735c',pathBot:'#5e5240',tree:'#7c3aed',treeLight:'#c084fc',enemyColors:['#e9d5ff','#a855f7','#6b21a8'],pts:[{c:0,r:0},{c:13,r:0},{c:13,r:8},{c:1,r:8},{c:1,r:2},{c:11,r:2},{c:11,r:6},{c:4,r:6},{c:4,r:4},{c:8,r:4}],bossHp:58000},
-  {id:4,name:'혜성 분화구',waves:9,coins:235,hp:5,reward:80,tileTop:'#311a26',tileBot:'#1c0e16',pathTop:'#754841',pathBot:'#52302b',tree:'#ea580c',treeLight:'#fdba74',enemyColors:['#fca5a5','#ef4444','#991b1b'],pts:[{c:0,r:2},{c:4,r:2},{c:4,r:7},{c:7,r:7},{c:7,r:1},{c:10,r:1},{c:10,r:7},{c:14,r:7}],bossHp:95000},
-  {id:5,name:'은하수 성채',waves:10,coins:265,hp:5,reward:120,tileTop:'#142538',tileBot:'#0c1622',pathTop:'#475569',pathBot:'#334155',tree:'#059669',treeLight:'#34d399',enemyColors:['#cbd5e1','#64748b','#1e293b'],pts:[{c:0,r:7},{c:2,r:7},{c:2,r:1},{c:5,r:1},{c:5,r:5},{c:8,r:5},{c:8,r:1},{c:11,r:1},{c:11,r:7},{c:14,r:7}],bossHp:160000},
-  {id:6,name:'태양풍 사막',waves:10,coins:295,hp:5,reward:150,tileTop:'#3b2614',tileBot:'#211409',pathTop:'#b45309',pathBot:'#78350f',tree:'#d97706',treeLight:'#fcd34d',enemyColors:['#fde68a','#f59e0b','#92400e'],pts:[{c:0,r:1},{c:3,r:1},{c:3,r:7},{c:7,r:7},{c:7,r:2},{c:11,r:2},{c:11,r:7},{c:14,r:7}],bossHp:260000},
-  {id:7,name:'빙하 성운',waves:11,coins:325,hp:5,reward:185,tileTop:'#102a3c',tileBot:'#081724',pathTop:'#0284c7',pathBot:'#0369a1',tree:'#06b6d4',treeLight:'#a5f3fc',enemyColors:['#cffafe','#22d3ee','#155e75'],pts:[{c:0,r:4},{c:3,r:4},{c:3,r:1},{c:8,r:1},{c:8,r:4},{c:5,r:4},{c:5,r:8},{c:12,r:8},{c:12,r:3},{c:14,r:3}],bossHp:420000},
-  {id:8,name:'용암 행성',waves:11,coins:360,hp:5,reward:225,tileTop:'#351313',tileBot:'#1d0909',pathTop:'#991b1b',pathBot:'#7f1d1d',tree:'#dc2626',treeLight:'#fca5a5',enemyColors:['#fecaca','#ef4444','#7f1d1d'],pts:[{c:0,r:8},{c:2,r:8},{c:2,r:2},{c:6,r:2},{c:6,r:6},{c:9,r:6},{c:9,r:1},{c:13,r:1},{c:13,r:8},{c:14,r:8}],bossHp:680000},
-  {id:9,name:'암흑 성단',waves:12,coins:400,hp:5,reward:275,tileTop:'#1f1635',tileBot:'#100b1d',pathTop:'#581c87',pathBot:'#3b0764',tree:'#9333ea',treeLight:'#e9d5ff',enemyColors:['#f3e8ff','#c084fc','#581c87'],pts:[{c:0,r:0},{c:13,r:0},{c:13,r:3},{c:2,r:3},{c:2,r:6},{c:13,r:6},{c:13,r:8},{c:14,r:8}],bossHp:1100000},
-  {id:10,name:'차원 균열 코어',waves:12,coins:450,hp:5,reward:350,tileTop:'#162b2d',tileBot:'#0a1618',pathTop:'#0f766e',pathBot:'#115e59',tree:'#14b8a6',treeLight:'#99f6e4',enemyColors:['#ccfbf1','#2dd4bf','#134e4a'],pts:[{c:0,r:4},{c:2,r:4},{c:2,r:1},{c:6,r:1},{c:6,r:7},{c:10,r:7},{c:10,r:1},{c:13,r:1},{c:13,r:5},{c:14,r:5}],bossHp:1800000},
-  {id:11,name:'대파의 숲',isHidden:true,hiddenType:'leek',waves:5,coins:600,hp:5,reward:500,tileTop:'#14331d',tileBot:'#0a1c10',pathTop:'#65a30d',pathBot:'#3f6212',tree:'#84cc16',treeLight:'#ecfccb',enemyColors:['#bef264','#84cc16','#3f6212'],pts:[{c:0,r:1},{c:13,r:1},{c:13,r:3},{c:1,r:3},{c:1,r:5},{c:13,r:5},{c:13,r:7},{c:1,r:7},{c:1,r:8},{c:14,r:8}],bossHp:25000000},
-  {id:12,name:'수박의 농장',isHidden:true,hiddenType:'watermelon',waves:5,coins:650,hp:5,reward:600,tileTop:'#153224',tileBot:'#0c1c14',pathTop:'#be123c',pathBot:'#881337',tree:'#16a34a',treeLight:'#f43f5e',enemyColors:['#fda4af','#f43f5e','#15803d'],pts:[{c:0,r:0},{c:4,r:0},{c:4,r:8},{c:7,r:8},{c:7,r:0},{c:10,r:0},{c:10,r:8},{c:14,r:8}],bossHp:35000000},
-  {id:13,name:'고래의 폭풍',isHidden:true,hiddenType:'whale',waves:5,coins:750,hp:5,reward:800,tileTop:'#0c243b',tileBot:'#061322',pathTop:'#0369a1',pathBot:'#075985',tree:'#0284c7',treeLight:'#7dd3fc',enemyColors:['#bae6fd','#38bdf8','#0c4a6e'],pts:[{c:0,r:2},{c:12,r:2},{c:12,r:5},{c:2,r:5},{c:2,r:8},{c:14,r:8}],bossHp:50000000}
+  {id:1,name:'달빛 숲 전장',waves:6,coins:160,hp:5,reward:30,tileTop:'#1b263b',tileBot:'#111827',pathTop:'#786458',pathBot:'#57473e',tree:'#2d6a4f',treeLight:'#52b788',enemyColors:['#84cc16','#4d7c0f','#365314'],pts:[{c:0,r:4},{c:2,r:4},{c:2,r:2},{c:5,r:2},{c:5,r:6},{c:9,r:6},{c:9,r:3},{c:12,r:3},{c:12,r:5},{c:14,r:5}],bossHp:18000},
+  {id:2,name:'수정 협곡',waves:7,coins:185,hp:5,reward:45,tileTop:'#1e2242',tileBot:'#13162b',pathTop:'#635985',pathBot:'#443c68',tree:'#0284c7',treeLight:'#38bdf8',enemyColors:['#7dd3fc','#38bdf8','#0369a1'],pts:[{c:0,r:1},{c:12,r:1},{c:12,r:4},{c:2,r:4},{c:2,r:7},{c:14,r:7}],bossHp:65000},
+  {id:3,name:'별무리 유적',waves:8,coins:210,hp:5,reward:60,tileTop:'#261f38',tileBot:'#171224',pathTop:'#82735c',pathBot:'#5e5240',tree:'#7c3aed',treeLight:'#c084fc',enemyColors:['#e9d5ff','#a855f7','#6b21a8'],pts:[{c:0,r:0},{c:13,r:0},{c:13,r:8},{c:1,r:8},{c:1,r:2},{c:11,r:2},{c:11,r:6},{c:4,r:6},{c:4,r:4},{c:8,r:4}],bossHp:130000},
+  {id:4,name:'혜성 분화구',waves:9,coins:235,hp:5,reward:80,tileTop:'#311a26',tileBot:'#1c0e16',pathTop:'#754841',pathBot:'#52302b',tree:'#ea580c',treeLight:'#fdba74',enemyColors:['#fca5a5','#ef4444','#991b1b'],pts:[{c:0,r:2},{c:4,r:2},{c:4,r:7},{c:7,r:7},{c:7,r:1},{c:10,r:1},{c:10,r:7},{c:14,r:7}],bossHp:240000},
+  {id:5,name:'은하수 성채',waves:10,coins:265,hp:5,reward:120,tileTop:'#142538',tileBot:'#0c1622',pathTop:'#475569',pathBot:'#334155',tree:'#059669',treeLight:'#34d399',enemyColors:['#cbd5e1','#64748b','#1e293b'],pts:[{c:0,r:7},{c:2,r:7},{c:2,r:1},{c:5,r:1},{c:5,r:5},{c:8,r:5},{c:8,r:1},{c:11,r:1},{c:11,r:7},{c:14,r:7}],bossHp:450000},
+  {id:6,name:'태양풍 사막',waves:10,coins:295,hp:5,reward:150,tileTop:'#3b2614',tileBot:'#211409',pathTop:'#b45309',pathBot:'#78350f',tree:'#d97706',treeLight:'#fcd34d',enemyColors:['#fde68a','#f59e0b','#92400e'],pts:[{c:0,r:1},{c:3,r:1},{c:3,r:7},{c:7,r:7},{c:7,r:2},{c:11,r:2},{c:11,r:7},{c:14,r:7}],bossHp:820000},
+  {id:7,name:'빙하 성운',waves:11,coins:325,hp:5,reward:185,tileTop:'#102a3c',tileBot:'#081724',pathTop:'#0284c7',pathBot:'#0369a1',tree:'#06b6d4',treeLight:'#a5f3fc',enemyColors:['#cffafe','#22d3ee','#155e75'],pts:[{c:0,r:4},{c:3,r:4},{c:3,r:1},{c:8,r:1},{c:8,r:4},{c:5,r:4},{c:5,r:8},{c:12,r:8},{c:12,r:3},{c:14,r:3}],bossHp:1450000},
+  {id:8,name:'용암 행성',waves:11,coins:360,hp:5,reward:225,tileTop:'#351313',tileBot:'#1d0909',pathTop:'#991b1b',pathBot:'#7f1d1d',tree:'#dc2626',treeLight:'#fca5a5',enemyColors:['#fecaca','#ef4444','#7f1d1d'],pts:[{c:0,r:8},{c:2,r:8},{c:2,r:2},{c:6,r:2},{c:6,r:6},{c:9,r:6},{c:9,r:1},{c:13,r:1},{c:13,r:8},{c:14,r:8}],bossHp:2600000},
+  {id:9,name:'암흑 성단',waves:12,coins:400,hp:5,reward:275,tileTop:'#1f1635',tileBot:'#100b1d',pathTop:'#581c87',pathBot:'#3b0764',tree:'#9333ea',treeLight:'#e9d5ff',enemyColors:['#f3e8ff','#c084fc','#581c87'],pts:[{c:0,r:0},{c:13,r:0},{c:13,r:3},{c:2,r:3},{c:2,r:6},{c:13,r:6},{c:13,r:8},{c:14,r:8}],bossHp:4800000},
+  {id:10,name:'차원 균열 코어',waves:12,coins:450,hp:5,reward:350,tileTop:'#162b2d',tileBot:'#0a1618',pathTop:'#0f766e',pathBot:'#115e59',tree:'#14b8a6',treeLight:'#99f6e4',enemyColors:['#ccfbf1','#2dd4bf','#134e4a'],pts:[{c:0,r:4},{c:2,r:4},{c:2,r:1},{c:6,r:1},{c:6,r:7},{c:10,r:7},{c:10,r:1},{c:13,r:1},{c:13,r:5},{c:14,r:5}],bossHp:8500000},
+  {id:11,name:'대파의 숲',isHidden:true,hiddenType:'leek',waves:5,coins:600,hp:5,reward:500,tileTop:'#14331d',tileBot:'#0a1c10',pathTop:'#65a30d',pathBot:'#3f6212',tree:'#84cc16',treeLight:'#ecfccb',enemyColors:['#bef264','#84cc16','#3f6212'],pts:[{c:0,r:1},{c:13,r:1},{c:13,r:3},{c:1,r:3},{c:1,r:5},{c:13,r:5},{c:13,r:7},{c:1,r:7},{c:1,r:8},{c:14,r:8}],bossHp:60000000},
+  {id:12,name:'수박의 농장',isHidden:true,hiddenType:'watermelon',waves:5,coins:650,hp:5,reward:600,tileTop:'#153224',tileBot:'#0c1c14',pathTop:'#be123c',pathBot:'#881337',tree:'#16a34a',treeLight:'#f43f5e',enemyColors:['#fda4af','#f43f5e','#15803d'],pts:[{c:0,r:0},{c:4,r:0},{c:4,r:8},{c:7,r:8},{c:7,r:0},{c:10,r:0},{c:10,r:8},{c:14,r:8}],bossHp:90000000},
+  {id:13,name:'고래의 폭풍',isHidden:true,hiddenType:'whale',waves:5,coins:750,hp:5,reward:800,tileTop:'#0c243b',tileBot:'#061322',pathTop:'#0369a1',pathBot:'#075985',tree:'#0284c7',treeLight:'#7dd3fc',enemyColors:['#bae6fd','#38bdf8','#0c4a6e'],pts:[{c:0,r:2},{c:12,r:2},{c:12,r:5},{c:2,r:5},{c:2,r:8},{c:14,r:8}],bossHp:140000000}
 ];
 
 const TOWERS=[
@@ -773,16 +773,16 @@ function triggerWave(){if(state.active||state.wave>=state.maxWaves)return;startW
 function startWaveLogic(){
   state.wave++;state.active=true;
   const st=STAGES[curStageId-1], isFinal=(state.wave===state.maxWaves);
-  const mult=curStageId===1?1:Math.pow(1.62,curStageId-1);
-  const cnt=curStageId===1?(8+state.wave*2):(12+state.wave*3+Math.floor(curStageId*1.5));
-  const spdBonus=curStageId===1?0:Math.min(45,curStageId*3.5);
+  const mult=curStageId===1?1.25:Math.pow(1.92,curStageId-1);
+  const cnt=curStageId===1?(11+state.wave*3):(16+state.wave*4+Math.floor(curStageId*2.2));
+  const spdBonus=curStageId===1?10:Math.min(68,curStageId*5.2);
   for(let i=0;i<cnt;i++){
-    const kind=i%4===0?'scout':(i%5===0?'heavy':'warrior');
-    const hp=(kind==='heavy'?135:(kind==='scout'?55:80))*(1+state.wave*.26)*mult;
-    state.queue.push({eid:enemyIdSeq++,kind,hp,maxHp:hp,speed:(kind==='scout'?82:(kind==='heavy'?42:58))+spdBonus,reward:10+state.wave*2+curStageId,boss:false});
+    const kind=i%3===0?'scout':(i%4===0?'heavy':'warrior');
+    const hp=(kind==='heavy'?180:(kind==='scout'?70:105))*(1+state.wave*.34)*mult;
+    state.queue.push({eid:enemyIdSeq++,kind,hp,maxHp:hp,speed:(kind==='scout'?88:(kind==='heavy'?46:64))+spdBonus,reward:10+state.wave*2+curStageId,boss:false});
   }
-  if(isFinal)state.queue.push({eid:enemyIdSeq++,kind:'boss',hp:st.bossHp,maxHp:st.bossHp,speed:(curStageId===1?36:46+curStageId*1.5),reward:200+curStageId*40,boss:true});
-  state.spawnT=0.2;updateUI();
+  if(isFinal)state.queue.push({eid:enemyIdSeq++,kind:'boss',hp:st.bossHp,maxHp:st.bossHp,speed:(curStageId===1?42:54+curStageId*2.0),reward:200+curStageId*40,boss:true});
+  state.spawnT=0.15;updateUI();
 }
 
 function upgradeTower(){if(!inspected||inspected.lvl>=4)return;const cost=Math.round(inspected.cost*.8*inspected.lvl);if(!save.isDev&&state.coins<cost)return;if(!save.isDev){state.coins-=cost;state.normalCoins=state.coins;}inspected.invested+=cost;inspected.lvl++;inspected.dmg*=1.45;if(inspected.range<9000)inspected.range+=12;addParticles(inspected.x,inspected.y,'#fbbf24',14);updateUI();}
@@ -852,7 +852,7 @@ function update(dt){
     while(state.spawnT<=0&&state.queue.length>0){
       const q=state.queue.shift();
       state.enemies.push({x:pts[0].c*TILE+TILE/2,y:pts[0].r*TILE+TILE/2,wp:1,...q,slow:0,poison:0,stun:0,walk:0,hitFlash:0,angle:0});
-      state.spawnT=q.boss?1.0:0.45;
+      state.spawnT=q.boss?0.8:0.32;
     }
   }
 
