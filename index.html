@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>별빛 요새 - STARLIGHT DEFENSE v2.2.7</title>
+<title>별빛 요새 - STARLIGHT DEFENSE v2.2.8</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="별빛 요새">
@@ -57,6 +57,8 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 .tower-item.transcended{border-color:rgba(217,70,239,.75);background:linear-gradient(135deg,rgba(59,7,100,.65),rgba(12,74,110,.55));box-shadow:0 0 14px rgba(217,70,239,.25)}
 .tower-item.mythic{border-color:rgba(244,63,94,.88);background:linear-gradient(135deg,rgba(88,16,32,.78),rgba(66,32,6,.65));box-shadow:0 0 16px rgba(244,63,94,.38)}
 .tower-item.immortal{border-color:rgba(255,255,255,.95);background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(56,189,248,.65),rgba(251,191,36,.55));box-shadow:0 0 22px rgba(255,255,255,.55)}
+.tower-item.ascended{border-color:#fef08a;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(251,191,36,.65),rgba(56,189,248,.65));box-shadow:0 0 26px rgba(254,240,138,.85)}
+.tower-item.corrupted{border-color:#dc2626;background:linear-gradient(135deg,rgba(15,2,10,.98),rgba(127,29,29,.85),rgba(88,28,135,.8));box-shadow:0 0 26px rgba(220,38,38,.85)}
 .t-left{display:flex;align-items:center;gap:9px}.t-icon{width:34px;height:34px;border-radius:8px;background:#151a2e;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
 .t-info h4{font-size:13px;font-weight:700}.t-info p{font-size:10px;color:var(--sub);margin-top:2px}
 .t-cost{font-size:12px;font-weight:800;color:var(--gold)}
@@ -98,6 +100,8 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 .shop-card.transcended{border-color:#e879f9;box-shadow:0 0 16px rgba(217,70,239,.35);background:linear-gradient(135deg,rgba(46,16,66,.8),rgba(13,22,42,.95))}
 .shop-card.mythic{border-color:#f43f5e;box-shadow:0 0 18px rgba(244,63,94,.45);background:linear-gradient(135deg,rgba(69,10,25,.88),rgba(66,32,6,.8))}
 .shop-card.immortal{border-color:#f8fafc;box-shadow:0 0 24px rgba(125,211,252,.7);background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(14,116,144,.85),rgba(120,53,15,.85))}
+.shop-card.ascended{border-color:#fef08a;box-shadow:0 0 28px rgba(254,240,138,.9);background:linear-gradient(135deg,rgba(254,249,195,.25),rgba(14,165,233,.55),rgba(234,179,8,.65))}
+.shop-card.corrupted{border-color:#ef4444;box-shadow:0 0 28px rgba(220,38,38,.9);background:linear-gradient(135deg,rgba(10,0,8,.98),rgba(153,27,27,.88),rgba(76,29,149,.85))}
 .shop-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .shop-card h5{font-size:12px;font-weight:800}.shop-card p{font-size:10px;color:var(--sub);line-height:1.3;margin-top:2px}
 .mini-btn{width:100%;padding:6px;border:none;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer}
@@ -107,6 +111,10 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 .btn-mythic{background:linear-gradient(135deg,rgba(244,63,94,.38),rgba(251,191,36,.35));border:1px solid #fb7185;color:#ffe4e6}
 .btn-immortal{background:linear-gradient(135deg,rgba(56,189,248,.5),rgba(251,191,36,.5));border:1px solid #f8fafc;color:#ffffff}
 .btn-immortal-done{background:linear-gradient(135deg,rgba(14,116,144,.7),rgba(180,83,9,.65));border:1px solid rgba(255,255,255,.95);color:#fef9c3;cursor:default}
+.btn-ascend{background:linear-gradient(135deg,#fef08a,#38bdf8,#ffffff);border:1px solid #ffffff;color:#0f172a;box-shadow:0 0 12px rgba(254,240,138,.6)}
+.btn-corrupt{background:linear-gradient(135deg,#7f1d1d,#4c1d95,#09010a);border:1px solid #f43f5e;color:#fecaca;box-shadow:0 0 12px rgba(244,63,94,.6)}
+.btn-ascended-done{background:linear-gradient(135deg,rgba(254,240,138,.35),rgba(56,189,248,.45));border:1px solid #fef08a;color:#fef9c3;cursor:default}
+.btn-corrupted-done{background:linear-gradient(135deg,rgba(127,29,29,.85),rgba(88,28,135,.85));border:1px solid #ef4444;color:#fecaca;cursor:default}
 .btn-awakened-done{background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.5);color:#fbbf24;cursor:default}
 .btn-hidden-lock{background:rgba(132,204,22,.14);border:1px dashed #84cc16;color:#bef264;cursor:not-allowed}
 .btn-equip{background:#232940;color:#d1d5db}.btn-equip.active{background:var(--mint);color:#08101c}
@@ -139,7 +147,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div class="title-box">
         <div class="logo">✦</div>
-        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.2.7</span></h1><p>STARLIGHT DEFENSE · 각성·초월·신화·불멸 & 뱀서 시너지</p></div>
+        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v2.2.8</span></h1><p>STARLIGHT DEFENSE · 각성·초월·신화·불멸 & 뱀서 시너지</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -186,7 +194,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 
       <div>
         <div class="sec-lbl">
-          <span>3. 포탑 상점 & 각성·초월·신화·불멸 (200→400→600→1000💎)</span>
+          <span>3. 포탑 상점 & 각성·초월·신화·불멸·승천/타락 (최종 신급)</span>
           <span style="color:var(--mint);">출전 덱: <span id="deckCount">3</span>/5</span>
         </div>
         <div class="shop-grid" id="shopGrid"></div>
@@ -211,7 +219,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 <div class="header">
   <div class="title-box">
     <div class="logo">✦</div>
-    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.2.7</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
+    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v2.2.8</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
   </div>
   <div class="top-controls">
     <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -267,11 +275,12 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 </div>
 
 <script>
-const GAME_VERSION = '2.2.7';
+const GAME_VERSION = '2.2.8';
 const AWAKEN_COST = 200;
 const TRANSCEND_COST = 400;
 const MYTHIC_COST = 600;
 const IMMORTAL_COST = 1000;
+const GOD_COST = 1000;
 
 const sCanvas=document.getElementById('starBg'),sCtx=sCanvas.getContext('2d');
 let stars=[];
@@ -364,13 +373,15 @@ function synKey(a,b){ return a<b ? `${a}+${b}` : `${b}+${a}`; }
 
 let save=JSON.parse(localStorage.getItem('sd_save_v9')||'null');
 if(!save){
-  save={crystals:0,unlockedStage:1,unlockedTowers:['spark','frost','comet'],deck:['spark','frost','comet'],awakenedTowers:[],transcendedTowers:[],mythicTowers:[],immortalTowers:[],isDev:false,devUnlocked:false,normalCrystals:0,normalUnlockedStage:1,leekUnlocked:false,watermelonUnlocked:false,whaleUnlocked:false,discoveredSynergies:[]};
+  save={crystals:0,unlockedStage:1,unlockedTowers:['spark','frost','comet'],deck:['spark','frost','comet'],awakenedTowers:[],transcendedTowers:[],mythicTowers:[],immortalTowers:[],ascendedTowers:[],corruptedTowers:[],isDev:false,devUnlocked:false,normalCrystals:0,normalUnlockedStage:1,leekUnlocked:false,watermelonUnlocked:false,whaleUnlocked:false,discoveredSynergies:[]};
 }
 if(!Array.isArray(save.discoveredSynergies))save.discoveredSynergies=[];
 if(!Array.isArray(save.awakenedTowers))save.awakenedTowers=[];
 if(!Array.isArray(save.transcendedTowers))save.transcendedTowers=[];
 if(!Array.isArray(save.mythicTowers))save.mythicTowers=[];
 if(!Array.isArray(save.immortalTowers))save.immortalTowers=[];
+if(!Array.isArray(save.ascendedTowers))save.ascendedTowers=[];
+if(!Array.isArray(save.corruptedTowers))save.corruptedTowers=[];
 if(save.unlockedStage>=11&&save.unlockedStage<13)save.unlockedStage=13;
 if(save.normalUnlockedStage>=11&&save.normalUnlockedStage<13)save.normalUnlockedStage=13;
 if(save.isDev&&!save.devUnlocked)save.devUnlocked=true;
@@ -379,6 +390,8 @@ function isTowerAwakened(id){return save.awakenedTowers.includes(id);}
 function isTowerTranscended(id){return save.transcendedTowers.includes(id);}
 function isTowerMythic(id){return save.mythicTowers.includes(id);}
 function isTowerImmortal(id){return save.immortalTowers.includes(id);}
+function isTowerAscended(id){return save.ascendedTowers.includes(id);}
+function isTowerCorrupted(id){return save.corruptedTowers.includes(id);}
 
 function openCodex(){document.getElementById('codexOverlay').style.display='flex';renderCodex();}
 function closeCodex(){document.getElementById('codexOverlay').style.display='none';}
@@ -489,7 +502,33 @@ let enemyIdSeq=1;
 
 function drawTurretGraphic(c, t, angle, recoil, lvl, time){
   c.save();
-  if(t.immortal){
+  if(t.ascended){
+    c.save();c.rotate(time*4.0);
+    c.strokeStyle='rgba(255,255,255,1)';c.lineWidth=3.0;c.setLineDash([12,4]);
+    c.beginPath();c.arc(0,0,31,0,Math.PI*2);c.stroke();c.restore();
+    c.save();c.rotate(-time*3.2);
+    c.strokeStyle='rgba(254,240,138,0.95)';c.lineWidth=2.4;c.setLineDash([8,4]);
+    c.beginPath();c.arc(0,0,26.5,0,Math.PI*2);c.stroke();c.restore();
+    c.save();c.rotate(time*2.6);
+    c.strokeStyle='rgba(56,189,248,0.9)';c.lineWidth=2.0;c.setLineDash([5,4]);
+    c.beginPath();c.arc(0,0,22.5,0,Math.PI*2);c.stroke();c.restore();
+    const glow=c.createRadialGradient(0,0,4,0,0,38);
+    glow.addColorStop(0,'rgba(255,255,255,0.65)');glow.addColorStop(0.45,'rgba(254,240,138,0.32)');glow.addColorStop(1,'rgba(56,189,248,0)');
+    c.fillStyle=glow;c.beginPath();c.arc(0,0,38,0,Math.PI*2);c.fill();
+  }else if(t.corrupted){
+    c.save();c.rotate(-time*4.2);
+    c.strokeStyle='rgba(239,68,68,0.98)';c.lineWidth=3.0;c.setLineDash([10,4]);
+    c.beginPath();c.arc(0,0,31,0,Math.PI*2);c.stroke();c.restore();
+    c.save();c.rotate(time*3.4);
+    c.strokeStyle='rgba(147,51,234,0.95)';c.lineWidth=2.4;c.setLineDash([7,4]);
+    c.beginPath();c.arc(0,0,26.5,0,Math.PI*2);c.stroke();c.restore();
+    c.save();c.rotate(-time*2.5);
+    c.strokeStyle='rgba(15,2,10,0.95)';c.lineWidth=2.2;c.setLineDash([4,3]);
+    c.beginPath();c.arc(0,0,22.5,0,Math.PI*2);c.stroke();c.restore();
+    const glow=c.createRadialGradient(0,0,4,0,0,38);
+    glow.addColorStop(0,'rgba(239,68,68,0.55)');glow.addColorStop(0.5,'rgba(88,28,135,0.35)');glow.addColorStop(1,'rgba(10,0,8,0)');
+    c.fillStyle=glow;c.beginPath();c.arc(0,0,38,0,Math.PI*2);c.fill();
+  }else if(t.immortal){
     c.save();c.rotate(time*3.2);
     c.strokeStyle='rgba(255,255,255,0.95)';c.lineWidth=2.6;c.setLineDash([10,4]);
     c.beginPath();c.arc(0,0,28,0,Math.PI*2);c.stroke();c.restore();
@@ -545,8 +584,8 @@ function drawTurretGraphic(c, t, angle, recoil, lvl, time){
   else baseGrad.addColorStop(0,'#273049');
   baseGrad.addColorStop(1,'#111625');
   c.fillStyle=baseGrad;c.fill();
-  c.strokeStyle=t.immortal?'#ffffff':(t.mythic?'#fb7185':(t.transcended?'#e879f9':(t.awakened?'#fbbf24':(t.id==='greenonion'?'#84cc16':(t.id==='watermelon'?'#fb7185':(t.id==='whaleking'?'#38bdf8':'#475569'))))));
-  c.lineWidth=(t.immortal||t.mythic||t.transcended||t.awakened)?2.4:1.8;c.stroke();
+  c.strokeStyle=t.ascended?'#fef08a':(t.corrupted?'#ef4444':(t.immortal?'#ffffff':(t.mythic?'#fb7185':(t.transcended?'#e879f9':(t.awakened?'#fbbf24':(t.id==='greenonion'?'#84cc16':(t.id==='watermelon'?'#fb7185':(t.id==='whaleking'?'#38bdf8':'#475569'))))))));
+  c.lineWidth=(t.ascended||t.corrupted||t.immortal||t.mythic||t.transcended||t.awakened)?2.6:1.8;c.stroke();
 
   c.save();c.rotate(angle);const kick=-recoil*4.5;
   if(t.id==='spark'){
@@ -567,17 +606,17 @@ function drawTurretGraphic(c, t, angle, recoil, lvl, time){
   const domeGrad=c.createRadialGradient(-2,-2,1,0,0,10);
   domeGrad.addColorStop(0,'#475569');domeGrad.addColorStop(1,'#1e293b');
   c.fillStyle=domeGrad;c.beginPath();c.arc(0,0,9.5,0,Math.PI*2);c.fill();
-  c.strokeStyle=t.immortal?'#ffffff':(t.mythic?'#f43f5e':(t.transcended?'#e879f9':(t.awakened?'#fbbf24':t.color)));c.lineWidth=2;c.stroke();
-  c.fillStyle=t.immortal?'#fef9c3':(t.mythic?'#ffe4e6':(t.transcended?'#f0abfc':(t.awakened?'#fde047':t.color)));c.beginPath();c.arc(2,0,3.2,0,Math.PI*2);c.fill();
+  c.strokeStyle=t.ascended?'#ffffff':(t.corrupted?'#dc2626':(t.immortal?'#ffffff':(t.mythic?'#f43f5e':(t.transcended?'#e879f9':(t.awakened?'#fbbf24':t.color)))));c.lineWidth=2;c.stroke();
+  c.fillStyle=t.ascended?'#fef08a':(t.corrupted?'#fca5a5':(t.immortal?'#fef9c3':(t.mythic?'#ffe4e6':(t.transcended?'#f0abfc':(t.awakened?'#fde047':t.color)))));c.beginPath();c.arc(2,0,3.2,0,Math.PI*2);c.fill();
   c.restore();
 
   for(let i=0;i<lvl;i++){
     c.fillStyle='#fbbf24';c.beginPath();c.arc(-((lvl-1)*3)+i*6,15.5,2.1,0,Math.PI*2);c.fill();
   }
-  if((t.awakened||t.transcended||t.mythic||t.immortal)&&t.ultCd>0){
+  if((t.awakened||t.transcended||t.mythic||t.immortal||t.ascended||t.corrupted)&&t.ultCd>0){
     const pct=Math.max(0,Math.min(1,1-(t.ultTimer/t.ultCd)));
     c.fillStyle='rgba(15,23,42,0.85)';c.fillRect(-15,19,30,3.5);
-    c.fillStyle=t.immortal?'#ffffff':(t.mythic?'#fb7185':(t.transcended?'#e879f9':'#fde047'));c.fillRect(-15,19,30*pct,3.5);
+    c.fillStyle=t.ascended?'#fef08a':(t.corrupted?'#ef4444':(t.immortal?'#ffffff':(t.mythic?'#fb7185':(t.transcended?'#e879f9':'#fde047'))));c.fillRect(-15,19,30*pct,3.5);
   }
   c.restore();
 }
@@ -645,14 +684,14 @@ function drawEnemyGraphic(c, e, st, time){
 }
 
 function getTowerIconSVG(t){
-  const awk=isTowerAwakened(t.id), tr=isTowerTranscended(t.id), my=isTowerMythic(t.id), im=isTowerImmortal(t.id);
-  const strokeCol=im?'#ffffff':(my?'#fb7185':(tr?'#e879f9':(awk?'#fbbf24':t.color)));
+  const awk=isTowerAwakened(t.id), tr=isTowerTranscended(t.id), my=isTowerMythic(t.id), im=isTowerImmortal(t.id), asc=isTowerAscended(t.id), cor=isTowerCorrupted(t.id);
+  const strokeCol=asc?'#fef08a':(cor?'#ef4444':(im?'#ffffff':(my?'#fb7185':(tr?'#e879f9':(awk?'#fbbf24':t.color)))));
   return `<svg width="26" height="26" viewBox="-22 -22 44 44">
-    <polygon points="-11,-16 11,-16 16,-11 16,11 11,16 -11,16 -16,11 -16,-11" fill="#1e293b" stroke="${strokeCol}" stroke-width="${(awk||tr||my||im)?2.6:2}"/>
+    <polygon points="-11,-16 11,-16 16,-11 16,11 11,16 -11,16 -16,11 -16,-11" fill="#1e293b" stroke="${strokeCol}" stroke-width="${(awk||tr||my||im||asc||cor)?2.6:2}"/>
     <rect x="2" y="-5" width="16" height="4" rx="1" fill="#cbd5e1"/>
     <rect x="2" y="1" width="16" height="4" rx="1" fill="#cbd5e1"/>
     <circle cx="0" cy="0" r="9" fill="#0f172a" stroke="${strokeCol}" stroke-width="2.5"/>
-    <circle cx="2" cy="0" r="3" fill="${im?'#fef9c3':(my?'#ffe4e6':(tr?'#f0abfc':(awk?'#fde047':t.color)))}"/>
+    <circle cx="2" cy="0" r="3" fill="${asc?'#ffffff':(cor?'#fca5a5':(im?'#fef9c3':(my?'#ffe4e6':(tr?'#f0abfc':(awk?'#fde047':t.color)))))}"/>
   </svg>`;
 }
 
@@ -750,6 +789,18 @@ function immortalTower(id){
   save.immortalTowers.push(id);
   persist();renderMenu();updateUI();
 }
+function ascendTower(id){
+  if(!isTowerImmortal(id)||isTowerAscended(id)||isTowerCorrupted(id))return;
+  if(!save.isDev){if(save.crystals<GOD_COST)return;save.crystals-=GOD_COST;save.normalCrystals=save.crystals;}
+  save.ascendedTowers.push(id);
+  persist();renderMenu();updateUI();
+}
+function corruptTower(id){
+  if(!isTowerImmortal(id)||isTowerAscended(id)||isTowerCorrupted(id))return;
+  if(!save.isDev){if(save.crystals<GOD_COST)return;save.crystals-=GOD_COST;save.normalCrystals=save.crystals;}
+  save.corruptedTowers.push(id);
+  persist();renderMenu();updateUI();
+}
 
 function renderMenu(){
   applyDevUI();
@@ -774,24 +825,30 @@ function renderMenu(){
     const tr=isTowerTranscended(t.id);
     const my=isTowerMythic(t.id);
     const im=isTowerImmortal(t.id);
+    const asc=isTowerAscended(t.id);
+    const cor=isTowerCorrupted(t.id);
     const inDeck=save.deck.includes(t.id);
     const d=document.createElement('div');
-    d.className=`shop-card ${t.isHidden?'hidden-tower':''} ${inDeck?'in-deck':''} ${im?'immortal':(my?'mythic':(tr?'transcended':(awk?'awakened':'')))}`;
+    d.className=`shop-card ${t.isHidden?'hidden-tower':''} ${inDeck?'in-deck':''} ${asc?'ascended':(cor?'corrupted':(im?'immortal':(my?'mythic':(tr?'transcended':(awk?'awakened':'')))))}`;
     let btnHtml=owned
       ? `<button class="mini-btn btn-equip ${inDeck?'active':''}" onclick="toggleDeck('${t.id}')">${inDeck?'✓ 덱 장착됨':'+ 덱에 넣기'}</button>`
-        + (im
-          ? `<button class="mini-btn btn-immortal-done" disabled>♾️ 불멸 완료 (${t.ultName})</button>`
-          : (my
-            ? `<button class="mini-btn btn-immortal" onclick="immortalTower('${t.id}')">♾️ 불멸 각성 (💎 ${save.isDev?'무료':IMMORTAL_COST})</button>`
-            : (tr
-              ? `<button class="mini-btn btn-mythic" onclick="mythicTower('${t.id}')">🔥 신화 각성 (💎 ${save.isDev?'무료':MYTHIC_COST})</button>`
-              : (awk
-                ? `<button class="mini-btn btn-transcend" onclick="transcendTower('${t.id}')">🌟 초월하기 (💎 ${save.isDev?'무료':TRANSCEND_COST})</button>`
-                : `<button class="mini-btn btn-awaken" onclick="awakenTower('${t.id}')">⚡ 각성하기 (💎 ${save.isDev?'무료':AWAKEN_COST})</button>`))))
+        + (asc
+          ? `<button class="mini-btn btn-ascended-done" disabled>✨ 승천(신급) 완료 (${t.ultName})</button>`
+          : (cor
+            ? `<button class="mini-btn btn-corrupted-done" disabled>😈 타락(신급) 완료 (${t.ultName})</button>`
+            : (im
+              ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;"><button class="mini-btn btn-ascend" title="장점: 연사 6.5배 · 사거리 +260 · 궁극기 -75% / 단점: 화력 16배" onclick="ascendTower('${t.id}')">✨ 승천 (💎${save.isDev?'무료':GOD_COST})</button><button class="mini-btn btn-corrupt" title="장점: 화력 45배 극딜 / 단점: 연사 2.4배 · 사거리 +80 · 궁극기 -20%" onclick="corruptTower('${t.id}')">😈 타락 (💎${save.isDev?'무료':GOD_COST})</button></div><div style="font-size:9px;color:#94a3b8;text-align:center;line-height:1.25;"><span style="color:#fef08a;">승천: 초고속·장거리·궁극기</span> | <span style="color:#fca5a5;">타락: 초극딜·느린공속</span></div>`
+              : (my
+                ? `<button class="mini-btn btn-immortal" onclick="immortalTower('${t.id}')">♾️ 불멸 각성 (💎 ${save.isDev?'무료':IMMORTAL_COST})</button>`
+                : (tr
+                  ? `<button class="mini-btn btn-mythic" onclick="mythicTower('${t.id}')">🔥 신화 각성 (💎 ${save.isDev?'무료':MYTHIC_COST})</button>`
+                  : (awk
+                    ? `<button class="mini-btn btn-transcend" onclick="transcendTower('${t.id}')">🌟 초월하기 (💎 ${save.isDev?'무료':TRANSCEND_COST})</button>`
+                    : `<button class="mini-btn btn-awaken" onclick="awakenTower('${t.id}')">⚡ 각성하기 (💎 ${save.isDev?'무료':AWAKEN_COST})</button>`))))))
       : (t.isHidden
         ? `<button class="mini-btn btn-hidden-lock" disabled>히든 맵 클리어 해금</button>`
         : `<button class="mini-btn btn-buy" onclick="buyTower('${t.id}')">💎 ${t.unlock} 해금</button>`);
-    d.innerHTML=`<div class="shop-card-top"><div style="display:flex;gap:8px;align-items:center;">${getTowerIconSVG(t)}<div><h5>${im?'♾️ ':(my?'🔥 ':(tr?'🌟 ':(awk?'⚡ ':'')))}${t.name}</h5><p>${t.desc}</p></div></div><span style="font-size:11px;color:var(--gold);font-weight:800;">${save.isDev?'무료':t.cost+'🪙'}</span></div>`+btnHtml;
+    d.innerHTML=`<div class="shop-card-top"><div style="display:flex;gap:8px;align-items:center;">${getTowerIconSVG(t)}<div><h5>${asc?'✨ ':(cor?'😈 ':(im?'♾️ ':(my?'🔥 ':(tr?'🌟 ':(awk?'⚡ ':'')))))}${t.name}</h5><p>${t.desc}</p></div></div><span style="font-size:11px;color:var(--gold);font-weight:800;">${save.isDev?'무료':t.cost+'🪙'}</span></div>`+btnHtml;
     sh.appendChild(d);
   });
 }
@@ -857,25 +914,27 @@ function placeTowerDirect(c,r,tid,broadcast=true){
   const sp=TOWERS.find(x=>x.id===tid);if(!sp)return;
   if(!save.isDev&&state.coins<sp.cost)return addFloatText(c*TILE+TILE/2,r*TILE+TILE/2,'코인이 부족합니다!','#fbbf24');
   if(!save.isDev){state.coins-=sp.cost;state.normalCoins=state.coins;}
-  const awk=isTowerAwakened(tid), tr=isTowerTranscended(tid), my=isTowerMythic(tid), im=isTowerImmortal(tid);
-  const dmgMult=im?12.0:(my?7.0:(tr?4.0:(awk?2.2:1)));
-  const rateDiv=im?3.6:(my?2.8:(tr?2.1:(awk?1.55:1)));
-  const rangeAdd=im?140:(my?100:(tr?65:(awk?35:0)));
-  const ultCdVal=im?Math.max(2,Math.round((sp.ultCd||10)*0.45*10)/10):(my?Math.max(3,Math.round((sp.ultCd||10)*0.6*10)/10):(tr?Math.max(4,Math.round((sp.ultCd||10)*0.75*10)/10):(sp.ultCd||10)));
+  const awk=isTowerAwakened(tid), tr=isTowerTranscended(tid), my=isTowerMythic(tid), im=isTowerImmortal(tid), asc=isTowerAscended(tid), cor=isTowerCorrupted(tid);
+  // 승천: 초고속 연사·초장거리·궁극기 특화 (단점: 상대적 저화력)
+  // 타락: 압도적 한 방 극딜 특화 (단점: 느린 연사·짧은 사거리·긴 궁극기 쿨)
+  const dmgMult=cor?45.0:(asc?16.0:(im?12.0:(my?7.0:(tr?4.0:(awk?2.2:1)))));
+  const rateDiv=asc?6.5:(cor?2.4:(im?3.6:(my?2.8:(tr?2.1:(awk?1.55:1)))));
+  const rangeAdd=asc?260:(cor?80:(im?140:(my?100:(tr?65:(awk?35:0)))));
+  const ultCdVal=asc?Math.max(1.0,Math.round((sp.ultCd||10)*0.25*10)/10):(cor?Math.max(3.5,Math.round((sp.ultCd||10)*0.8*10)/10):(im?Math.max(2,Math.round((sp.ultCd||10)*0.45*10)/10):(my?Math.max(3,Math.round((sp.ultCd||10)*0.6*10)/10):(tr?Math.max(4,Math.round((sp.ultCd||10)*0.75*10)/10):(sp.ultCd||10)))));
   const tw={
     c,r,x:c*TILE+TILE/2,y:r*TILE+TILE/2,...sp,
     dmg:sp.dmg*dmgMult,
     rate:sp.rate/rateDiv,
     range:sp.range>=9000?9999:(sp.range+rangeAdd),
-    awakened:awk, transcended:tr, mythic:my, immortal:im,
+    awakened:awk, transcended:tr, mythic:my, immortal:im, ascended:asc, corrupted:cor,
     ultCd:ultCdVal,
     ultTimer:ultCdVal,
     invested:sp.cost,lvl:1,cd:0,angle:0,recoil:0,synBonus:0,synList:[]
   };
   state.towers.push(tw);inspected=tw;
   recomputeSynergies();
-  const col=im?'#ffffff':(my?'#f43f5e':(tr?'#e879f9':(awk?'#fbbf24':sp.color)));
-  addParticles(tw.x,tw.y,col,im?36:(my?28:(tr?22:(awk?20:14))));addShockwave(tw.x,tw.y,col,im?88:(my?74:(tr?64:(awk?56:44))));
+  const col=asc?'#fef08a':(cor?'#ef4444':(im?'#ffffff':(my?'#f43f5e':(tr?'#e879f9':(awk?'#fbbf24':sp.color)))));
+  addParticles(tw.x,tw.y,col,(asc||cor)?45:(im?36:(my?28:(tr?22:(awk?20:14)))));addShockwave(tw.x,tw.y,col,(asc||cor)?105:(im?88:(my?74:(tr?64:(awk?56:44)))));
   if(broadcast)sendNet({type:'place',c,r,tid});
   updateUI();
 }
@@ -936,13 +995,13 @@ function updateUI(){
   const dl=document.getElementById('deckList');dl.innerHTML='';
   save.deck.forEach((id,i)=>{
     const t=TOWERS.find(x=>x.id===id);
-    const awk=isTowerAwakened(id), tr=isTowerTranscended(id), my=isTowerMythic(id), im=isTowerImmortal(id);
-    const badge=im?'♾️ ':(my?'🔥 ':(tr?'🌟 ':(awk?'⚡ ':'')));
-    const cls=im?'immortal':(my?'mythic':(tr?'transcended':(awk?'awakened':'')));
+    const awk=isTowerAwakened(id), tr=isTowerTranscended(id), my=isTowerMythic(id), im=isTowerImmortal(id), asc=isTowerAscended(id), cor=isTowerCorrupted(id);
+    const badge=asc?'✨ ':(cor?'😈 ':(im?'♾️ ':(my?'🔥 ':(tr?'🌟 ':(awk?'⚡ ':'')))));
+    const cls=asc?'ascended':(cor?'corrupted':(im?'immortal':(my?'mythic':(tr?'transcended':(awk?'awakened':'')))));
     const el=document.createElement('div');
     el.className=`tower-item ${selTowerId===id?'selected':''} ${cls} ${(!save.isDev&&state.coins<t.cost)?'disabled':''}`;
     el.onclick=()=>{selTowerId=id;inspected=null;updateUI();};
-    el.innerHTML=`<div class="t-left"><div class="t-icon">${getTowerIconSVG(t)}</div><div class="t-info"><h4>[${i+1}] ${badge}${t.name}</h4><p>${(awk||tr||my||im)?`궁극기: ${t.ultName}`:t.desc}</p></div></div><div class="t-cost">${save.isDev?'∞':t.cost+'🪙'}</div>`;
+    el.innerHTML=`<div class="t-left"><div class="t-icon">${getTowerIconSVG(t)}</div><div class="t-info"><h4>[${i+1}] ${badge}${t.name}</h4><p>${(awk||tr||my||im||asc||cor)?`궁극기: ${t.ultName}`:t.desc}</p></div></div><div class="t-cost">${save.isDev?'∞':t.cost+'🪙'}</div>`;
     dl.appendChild(el);
   });
   const wb=document.getElementById('waveBtn'),wh=document.getElementById('waveHint');
@@ -955,13 +1014,13 @@ function updateUI(){
     const uc=Math.round(inspected.cost*.8*inspected.lvl),sc=Math.round(inspected.invested*.7),mx=inspected.lvl>=4;
     const bonusTxt=inspected.synBonus>0?` (+${Math.round(inspected.synBonus*100)}% 시너지)`:'';
     const synHtml=(inspected.synList||[]).slice(0,2).map(s=>`<div style="font-size:10px;color:${s.color};margin-top:2px;">• ${s.name}: ${s.desc}</div>`).join('');
-    const badge=inspected.immortal?'♾️ 불멸 ':(inspected.mythic?'🔥 신화 ':(inspected.transcended?'🌟 초월 ':(inspected.awakened?'⚡ 각성 ':'')));
-    const ultHtml=(inspected.awakened||inspected.transcended||inspected.mythic||inspected.immortal)?`<div style="font-size:10px;color:${inspected.immortal?'#ffffff':(inspected.mythic?'#fda4af':(inspected.transcended?'#f0abfc':'#fde047'))};margin-top:3px;">⚡ 궁극기: ${inspected.ultName} (${inspected.ultCd}초마다 자동 발동)</div>`:'';
+    const badge=inspected.ascended?'✨ 승천(신급) ':(inspected.corrupted?'😈 타락(신급) ':(inspected.immortal?'♾️ 불멸 ':(inspected.mythic?'🔥 신화 ':(inspected.transcended?'🌟 초월 ':(inspected.awakened?'⚡ 각성 ':'')))));
+    const ultHtml=(inspected.awakened||inspected.transcended||inspected.mythic||inspected.immortal||inspected.ascended||inspected.corrupted)?`<div style="font-size:10px;color:${inspected.ascended?'#fef08a':(inspected.corrupted?'#fca5a5':(inspected.immortal?'#ffffff':(inspected.mythic?'#fda4af':(inspected.transcended?'#f0abfc':'#fde047'))))};margin-top:3px;">⚡ 궁극기: ${inspected.ultName} (${inspected.ultCd}초마다 자동 발동)</div>`:'';
     ic.innerHTML=`<div class="card-title"><span>🎯 ${badge}${inspected.name}</span><span style="color:var(--mint)">Lv.${inspected.lvl}</span></div>
       <div style="font-size:11px;color:var(--sub);">화력: <strong style="color:#fff">${Math.round(inspected.dmg*(1+inspected.synBonus)).toLocaleString()}</strong>${bonusTxt}</div>${ultHtml}${synHtml}
       <div class="upg-actions"><button class="btn-upg" ${mx||(!save.isDev&&state.coins<uc)?'disabled':''} onclick="upgradeTower()">${mx?'최대 레벨':`강화 (${uc}🪙)`}</button><button class="btn-sell" onclick="sellTower()">판매 (+${sc}🪙)</button></div>`;
   }else{
-    ic.innerHTML=`<div class="card-title">조작 안내</div><div style="font-size:11px;color:var(--sub);line-height:1.55;">🖱️ 빈 칸 클릭: 포탑 배치 · 설치된 포탑 클릭: 강화/판매<br>⚡ 각성(200) → 🌟 초월(400) → 🔥 신화(600) → ♾️ 불멸(1000💎)</div>`;
+    ic.innerHTML=`<div class="card-title">조작 안내</div><div style="font-size:11px;color:var(--sub);line-height:1.55;">🖱️ 빈 칸 클릭: 포탑 배치 · 설치된 포탑 클릭: 강화/판매<br>⚡ 각성 → 🌟 초월 → 🔥 신화 → ♾️ 불멸 → ✨승천/😈타락(신급)</div>`;
   }
 }
 
@@ -1016,7 +1075,7 @@ function update(dt){
   }
 
   state.towers.forEach(t=>{
-    if((t.awakened||t.transcended||t.mythic||t.immortal) && state.enemies.length>0){
+    if((t.awakened||t.transcended||t.mythic||t.immortal||t.ascended||t.corrupted) && state.enemies.length>0){
       t.ultTimer-=dt;
       if(t.ultTimer<=0){
         t.ultTimer=t.ultCd||10;
@@ -1173,7 +1232,7 @@ function draw(time){
     ctx.fillRect(hoverTile.c*TILE+2,hoverTile.r*TILE+2,TILE-4,TILE-4);
     const sp=TOWERS.find(x=>x.id===selTowerId);
     if(sp&&!blocked&&sp.range<9000){
-      const er=isTowerImmortal(sp.id)?sp.range+140:(isTowerMythic(sp.id)?sp.range+100:(isTowerTranscended(sp.id)?sp.range+65:(isTowerAwakened(sp.id)?sp.range+35:sp.range)));
+      const er=isTowerAscended(sp.id)?sp.range+260:(isTowerCorrupted(sp.id)?sp.range+80:(isTowerImmortal(sp.id)?sp.range+140:(isTowerMythic(sp.id)?sp.range+100:(isTowerTranscended(sp.id)?sp.range+65:(isTowerAwakened(sp.id)?sp.range+35:sp.range)))));
       ctx.save();ctx.strokeStyle=sp.color;ctx.globalAlpha=0.45;ctx.lineWidth=1.8;ctx.setLineDash([6,4]);
       ctx.beginPath();ctx.arc(hx,hy,er,0,Math.PI*2);ctx.stroke();
       ctx.fillStyle=sp.color;ctx.globalAlpha=0.07;ctx.fill();ctx.restore();
@@ -1181,7 +1240,7 @@ function draw(time){
   }
 
   if(inspected&&inspected.range<9000){
-    ctx.save();ctx.strokeStyle=inspected.immortal?'#ffffff':(inspected.mythic?'#f43f5e':(inspected.transcended?'#e879f9':(inspected.awakened?'#fbbf24':inspected.color)));ctx.globalAlpha=0.55;ctx.lineWidth=2;ctx.setLineDash([6,4]);
+    ctx.save();ctx.strokeStyle=inspected.ascended?'#fef08a':(inspected.corrupted?'#ef4444':(inspected.immortal?'#ffffff':(inspected.mythic?'#f43f5e':(inspected.transcended?'#e879f9':(inspected.awakened?'#fbbf24':inspected.color)))));ctx.globalAlpha=0.55;ctx.lineWidth=2;ctx.setLineDash([6,4]);
     ctx.beginPath();ctx.arc(inspected.x,inspected.y,inspected.range,0,Math.PI*2);ctx.stroke();
     ctx.fillStyle=inspected.color;ctx.globalAlpha=0.08;ctx.fill();ctx.restore();
   }
