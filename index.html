@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>별빛 요새 - STARLIGHT DEFENSE v3.0.3</title>
+<title>뇌절타워 디팬스 v3.1.0</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="별빛 요새">
+<meta name="apple-mobile-web-app-title" content="뇌절타워 디팬스">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#060811">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='0.5' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
@@ -24,13 +24,15 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 .header,.game-container{width:100%;max-width:1200px}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
 .title-box{display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 22px rgba(168,85,247,.6)}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ec4899,#a855f7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 24px rgba(236,72,153,.65);animation:logoPulse 2.4s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.07)}}
 .title-box h1{font-size:21px;font-weight:800;letter-spacing:-0.3px}.title-box p{font-size:11px;color:var(--sub)}
 .top-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 13px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;transition:.2s;backdrop-filter:blur(10px)}
-.btn:hover{border-color:var(--mint);transform:translateY(-1px);box-shadow:0 4px 14px rgba(78,204,163,.2)}
+.btn{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 13px;border-radius:11px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s cubic-bezier(.34,1.56,.64,1);backdrop-filter:blur(10px)}
+.btn:hover{border-color:var(--mint);transform:translateY(-2px) scale(1.04);box-shadow:0 6px 18px rgba(78,204,163,.3)}
+.btn:active{transform:scale(0.95)}
 .dev-toggle-btn{background:linear-gradient(135deg,rgba(251,191,36,.24),rgba(244,63,94,.24));border:1.5px solid #fbbf24;color:#fde047;padding:6px 13px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 0 15px rgba(251,191,36,.35);display:none;transition:.2s}
-.dev-toggle-btn:hover{transform:scale(1.03)}
+.dev-toggle-btn:hover{transform:scale(1.06)}
 .dev-toggle-btn.off{background:rgba(30,41,59,.9);border-color:#64748b;color:#94a3b8;box-shadow:none}
 .game-container{display:grid;grid-template-columns:1fr 330px;gap:14px}
 @media(max-width:960px){.game-container{grid-template-columns:1fr}}
@@ -64,7 +66,8 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 .t-left{display:flex;align-items:center;gap:9px}.t-icon{width:34px;height:34px;border-radius:8px;background:#151a2e;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
 .t-info h4{font-size:13px;font-weight:700}.t-info p{font-size:10px;color:var(--sub);margin-top:2px}
 .t-cost{font-size:12px;font-weight:800;color:var(--gold)}
-.wave-btn{width:100%;margin-top:10px;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,#4ecca3,#38bdf8);color:#08101c;font-size:14px;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 4px 16px rgba(56,189,248,.3)}
+.wave-btn{width:100%;margin-top:10px;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#4ecca3,#38bdf8,#a855f7);color:#08101c;font-size:14px;font-weight:900;cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);box-shadow:0 5px 18px rgba(56,189,248,.4)}
+.wave-btn:hover:not(:disabled){transform:translateY(-2px) scale(1.02);box-shadow:0 8px 24px rgba(168,85,247,.5)}
 .wave-btn:disabled{background:#262c40;color:#6b7280;cursor:not-allowed;box-shadow:none}
 .wave-hint{text-align:center;font-size:11px;color:var(--sub);margin-top:6px}
 .upg-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -121,22 +124,53 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 .btn-done{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);color:#fff;cursor:default}
 .btn-hidden-lock{background:rgba(132,204,22,.14);border:1px dashed #84cc16;color:#bef264;cursor:not-allowed}
 .btn-equip{background:#232940;color:#d1d5db}.btn-equip.active{background:var(--mint);color:#08101c}
-.start-btn{width:100%;margin-top:16px;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#4ecca3,#38bdf8);color:#070d17;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(78,204,163,.3)}
+.start-btn{width:100%;margin-top:16px;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#fbbf24,#f43f5e,#a855f7);color:#fff;font-size:16px;font-weight:900;letter-spacing:0.3px;cursor:pointer;box-shadow:0 8px 26px rgba(244,63,94,.45);transition:all .2s cubic-bezier(.34,1.56,.64,1)}
+.start-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 32px rgba(251,191,36,.5)}
+.start-btn:active{transform:scale(0.96)}
 .dev-bar{background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(244,63,94,.14));border:1px solid rgba(251,191,36,.5);border-radius:10px;padding:8px 12px;margin-bottom:12px;display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .codex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:420px;overflow-y:auto;padding-right:4px}
 .codex-card{background:#0d1120;border:1.5px solid #252b42;border-radius:10px;padding:10px}
 .codex-card.unlocked{border-color:rgba(78,204,163,.55);background:linear-gradient(135deg,rgba(16,42,38,.7),rgba(13,17,32,.95))}
+#loadingOverlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#1b2244,#060811 80%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:100}
+.load-spinner{width:54px;height:54px;border-radius:50%;border:4px solid rgba(168,85,247,.25);border-top-color:#4ecca3;border-right-color:#ec4899;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-bar-track{width:220px;height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.load-bar-fill{width:0%;height:100%;background:linear-gradient(90deg,#fbbf24,#f43f5e,#38bdf8);border-radius:999px}
+@keyframes fillOneSec{from{width:0%}to{width:100%}}
 </style>
 </head>
 <body>
 <canvas id="starBg"></canvas>
 
+<!-- 1초 로딩 화면 -->
+<div id="loadingOverlay">
+  <div class="load-spinner"></div>
+  <div id="loadingTitle" style="font-size:18px;font-weight:900;color:#fde047;">전장 입장 중...</div>
+  <div id="loadingSub" style="font-size:12px;color:#9ca3af;">뇌절 에너지 충전 중!</div>
+  <div class="load-bar-track"><div class="load-bar-fill" id="loadingBarFill"></div></div>
+</div>
+
+<!-- 데이터 초기화 확인 모달 -->
+<div class="overlay" id="resetConfirmOverlay" style="display:none;z-index:70;align-items:center;">
+  <div class="menu-modal" style="max-width:380px;text-align:center;">
+    <div style="font-size:36px;margin-bottom:10px;">⚠️</div>
+    <h2 style="font-size:18px;font-weight:800;color:#fda4af;">데이터 초기화</h2>
+    <p style="font-size:12px;color:var(--sub);margin:10px 0 18px;line-height:1.5;">
+      보유 크리스탈, 해금한 포탑, 진화 상태, 스테이지 진행도, 시너지 도감이 <strong>모두 초기화</strong>됩니다.<br>정말 초기화하시겠습니까?
+    </p>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" style="flex:1;padding:11px;" onclick="closeResetConfirm()">취소</button>
+      <button class="btn" style="flex:1;padding:11px;background:rgba(244,63,94,.22);border-color:#f43f5e;color:#fda4af;" onclick="confirmResetAll()">🗑️ 초기화</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="codexOverlay" style="display:none;z-index:60;">
   <div class="menu-modal" style="max-width:860px;">
     <div class="menu-top">
       <div>
-        <h2 style="font-size:20px;font-weight:800;">✨ 시너지 도감 (<span id="codexProgress">0</span> / 253)</h2>
-        <p style="font-size:11px;color:var(--sub);margin-top:3px;">전장에서 두 포탑을 인접 배치하면 뱀파이어 서바이벌 스타일 253종 특수 무기 시너지가 발동되어 도감에 등록됩니다.</p>
+        <h2 style="font-size:20px;font-weight:800;">✨ 시너지 도감 (<span id="codexProgress">0</span> / 231)</h2>
+        <p style="font-size:11px;color:var(--sub);margin-top:3px;">전장에서 두 포탑을 인접 배치하면 뱀파이어 서바이벌 스타일 231종 특수 무기 시너지가 발동되어 도감에 등록됩니다.</p>
       </div>
       <button class="btn" onclick="closeCodex()">✕ 닫기</button>
     </div>
@@ -150,10 +184,11 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
     <div class="menu-top">
       <div class="title-box">
         <div class="logo">✦</div>
-        <div><h1>별빛 요새 <span style="font-size:12px;color:#4ecca3;font-weight:800;">v3.0.3</span></h1><p>STARLIGHT DEFENSE · 각성→초월→신화→불멸→승천/타락→천사/악마</p></div>
+        <div><h1 style="background:linear-gradient(90deg,#fbbf24,#f43f5e,#a855f7,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">뇌절타워 디팬스 <span style="font-size:12px;-webkit-text-fill-color:#4ecca3;font-weight:800;">v3.1.0</span></h1><p>뇌절 끝판왕 · 각성→초월→신화→불멸→승천/타락→천사/악마</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
+        <button class="btn" style="border-color:#f43f5e;color:#fda4af;" onclick="openResetConfirm()">🗑️ 초기화</button>
         <button class="dev-toggle-btn" id="menuDevToggleBtn" onclick="toggleDevMode()">👑 개발자 권한: ON</button>
         <div class="crystal-pill">💎 보유 크리스탈: <span id="crystalCount">0</span></div>
       </div>
@@ -203,7 +238,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
         <div class="shop-grid" id="shopGrid"></div>
       </div>
     </div>
-    <button class="start-btn" onclick="startGame()">⚔️ 전장 입장하기</button>
+    <button class="start-btn" onclick="startGame()">🔥 뇌절 전장 입장하기!</button>
   </div>
 </div>
 
@@ -222,7 +257,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 <div class="header">
   <div class="title-box">
     <div class="logo">✦</div>
-    <div><h1>별빛 요새 <span style="font-size:11px;color:#4ecca3;">v3.0.3</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
+    <div><h1 style="background:linear-gradient(90deg,#fbbf24,#f43f5e,#a855f7,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">뇌절타워 디팬스 <span style="font-size:11px;-webkit-text-fill-color:#4ecca3;">v3.1.0</span></h1><p id="stageSubTitle">STAGE 1 · 달빛 숲 전장</p></div>
   </div>
   <div class="top-controls">
     <button class="btn" style="border-color:#a855f7;color:#e9d5ff;" onclick="openCodex()">✨ 시너지 도감</button>
@@ -278,7 +313,7 @@ body{background:radial-gradient(circle at 50% 0%,#1b2244,#060811 75%);color:var(
 </div>
 
 <script>
-const GAME_VERSION = '3.0.3';
+const GAME_VERSION = '3.1.0';
 const AWAKEN_COST = 200;
 const TRANSCEND_COST = 400;
 const MYTHIC_COST = 600;
@@ -328,7 +363,6 @@ const TOWERS=[
   {id:'frost',name:'서리 포탑',cost:75,unlock:0,range:130,dmg:12,rate:.85,color:'#38bdf8',type:'slow',desc:'적 이동속도 45% 냉각 둔화',ultName:'절대영도 빙결 파동',ultCd:11},
   {id:'comet',name:'혜성 박격포',cost:100,unlock:0,range:145,dmg:42,rate:1.3,color:'#a855f7',type:'splash',desc:'대구경 플라즈마 광역 포격',ultName:'대유성 연쇄 낙하',ultCd:12},
   {id:'laser',name:'레이저 포탑',cost:130,unlock:30,range:180,dmg:85,rate:1.5,color:'#f43f5e',type:'laser',desc:'장거리 고출력 분광 빔',ultName:'전역 십자 분광포',ultCd:10},
-  {id:'shrine',name:'별빛 증폭탑',cost:140,unlock:40,range:125,dmg:0,rate:0,color:'#4ecca3',type:'buff',desc:'주변 포탑 연사속도 +25%',ultName:'별빛 축복 (아군 가속)',ultCd:14},
   {id:'poison',name:'독성 방사탑',cost:110,unlock:50,range:135,dmg:16,rate:1.0,color:'#84cc16',type:'poison',desc:'고압 생화학 중독탄 발사',ultName:'맹독 가스 대폭발',ultCd:11},
   {id:'sniper',name:'별빛 레일건',cost:150,unlock:70,range:230,dmg:125,rate:1.8,color:'#f97316',type:'crit',desc:'초장거리 저격 & 35% 치명타',ultName:'궤도 저격 일섬',ultCd:10},
   {id:'gravity',name:'중력장 포탑',cost:135,unlock:85,range:125,dmg:18,rate:.8,color:'#6366f1',type:'heavySlow',desc:'강력한 광역 중력파 감속',ultName:'블랙홀 붕괴장',ultCd:12},
@@ -396,6 +430,9 @@ if(!Array.isArray(save.ascendedTowers))save.ascendedTowers=[];
 if(!Array.isArray(save.corruptedTowers))save.corruptedTowers=[];
 if(!Array.isArray(save.angelTowers))save.angelTowers=[];
 if(!Array.isArray(save.demonTowers))save.demonTowers=[];
+save.unlockedTowers=(save.unlockedTowers||[]).filter(id=>id!=='shrine');
+save.deck=(save.deck||[]).filter(id=>id!=='shrine');
+if(!save.deck.length)save.deck=['spark'];
 if(save.unlockedStage>=11&&save.unlockedStage<13)save.unlockedStage=13;
 if(save.normalUnlockedStage>=11&&save.normalUnlockedStage<13)save.normalUnlockedStage=13;
 if(save.isDev&&!save.devUnlocked)save.devUnlocked=true;
@@ -453,6 +490,40 @@ function demonTower(id){
 
 function openCodex(){document.getElementById('codexOverlay').style.display='flex';renderCodex();}
 function closeCodex(){document.getElementById('codexOverlay').style.display='none';}
+
+function openResetConfirm(){document.getElementById('resetConfirmOverlay').style.display='flex';}
+function closeResetConfirm(){document.getElementById('resetConfirmOverlay').style.display='none';}
+function confirmResetAll(){
+  save={
+    crystals:0,
+    unlockedStage:1,
+    unlockedTowers:['spark','frost','comet'],
+    deck:['spark','frost','comet'],
+    awakenedTowers:[],
+    transcendedTowers:[],
+    mythicTowers:[],
+    immortalTowers:[],
+    ascendedTowers:[],
+    corruptedTowers:[],
+    angelTowers:[],
+    demonTowers:[],
+    isDev:false,
+    devUnlocked:false,
+    normalCrystals:0,
+    normalUnlockedStage:1,
+    leekUnlocked:false,
+    watermelonUnlocked:false,
+    whaleUnlocked:false,
+    discoveredSynergies:[]
+  };
+  curStageId=1;
+  selTowerId='spark';
+  persist();
+  closeResetConfirm();
+  applyDevUI();
+  renderMenu();
+  resetStage(true);
+}
 function renderCodex(){
   const q=(document.getElementById('codexSearch').value||'').trim().toLowerCase();
   const discoveredSet=new Set(save.discoveredSynergies);
@@ -539,9 +610,6 @@ function triggerUltimate(t){
     addFloatText(t.x,t.y-46,`+${bonus}🪙`,'#fde047');
   }else if(t.id==='chrono'){
     state.enemies.forEach(e=>{e.stun=t.angel?5.5:(t.ascended?4.5:(t.immortal?4.0:2.5));e.hitFlash=.12;});
-  }else if(t.id==='shrine'){
-    state.towers.forEach(tw=>{tw.ultTimer=Math.max(0,tw.ultTimer-(t.angel?6.5:(t.ascended?5.0:3.0)));});
-    addParticles(t.x,t.y,'#4ecca3',24);
   }else if(t.id==='whaleking'){
     const ang=t.angle||0;
     state.projs.push({linear:true,type:'whalePiercing',x:t.x,y:t.y,vx:Math.cos(ang)*420,vy:Math.sin(ang)*420,angle:ang,dmg:effDmg*2.2,radius:TILE*2.2,hitIds:new Set()});
@@ -793,7 +861,11 @@ function createRoom(){
   peer.on('open',()=>{document.getElementById('netStatusText').textContent='방 개설 완료! 친구에게 코드를 알려주세요.';});
   peer.on('connection',c=>{conn=c;netConnected=true;c.on('data',handleNetMsg);});
 }
-function copyRoomCode(){navigator.clipboard?.writeText(roomCode);}
+function copyRoomCode(){
+  const ta=document.createElement('textarea');ta.value=roomCode;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');document.getElementById('netStatusText').textContent='📋 방 코드가 복사되었습니다!';}catch(e){}
+  document.body.removeChild(ta);
+}
 function joinRoom(){
   const code=document.getElementById('joinCodeInput').value.trim().toUpperCase();
   if(code.length<4||typeof Peer==='undefined')return;
@@ -871,7 +943,23 @@ function selectMode(m){
   document.getElementById('roomBox').style.display=m==='online'?'block':'none';
 }
 function openMenu(){state.active=false;document.getElementById('endOverlay').style.display='none';document.getElementById('mainMenuOverlay').style.display='flex';renderMenu();}
-function startGame(){document.getElementById('mainMenuOverlay').style.display='none';selTowerId=save.deck[0];resetStage(true);}
+function startGame(){
+  const st=STAGES[curStageId-1];
+  const ov=document.getElementById('loadingOverlay');
+  const bar=document.getElementById('loadingBarFill');
+  document.getElementById('loadingTitle').textContent=`${st.isHidden?'HIDDEN':'STAGE '+st.id} · ${st.name}`;
+  document.getElementById('mainMenuOverlay').style.display='none';
+  document.getElementById('endOverlay').style.display='none';
+  ov.style.display='flex';
+  bar.style.animation='none';
+  void bar.offsetWidth;
+  bar.style.animation='fillOneSec 1s linear forwards';
+  setTimeout(()=>{
+    ov.style.display='none';
+    selTowerId=save.deck[0];
+    resetStage(true);
+  },1000);
+}
 function handleEndAction(){if(lastWon&&curStageId<STAGES.length){curStageId++;startGame();}else startGame();}
 
 function resetStage(genTrees){
@@ -1084,12 +1172,12 @@ function update(dt){
         triggerUltimate(t);
       }
     }
-    if(t.type==='buff'||t.type==='chronoBuff')return;
+    if(t.type==='chronoBuff')return;
     let rateBuff=1, rangeBuff=0;
     state.towers.forEach(b=>{
-      if((b.type==='buff'||b.type==='chronoBuff')&&Math.hypot(b.x-t.x,b.y-t.y)<=b.range){
-        rateBuff+=b.type==='chronoBuff'?0.3:0.25;
-        if(b.type==='chronoBuff')rangeBuff+=t.range*0.2;
+      if(b.type==='chronoBuff'&&Math.hypot(b.x-t.x,b.y-t.y)<=b.range){
+        rateBuff+=0.3;
+        rangeBuff+=t.range*0.2;
       }
     });
     t.cd-=dt;
@@ -1197,7 +1285,7 @@ function finishGame(win){
     persist();
   }
   document.getElementById('endIcon').textContent=win?'🏆':'💔';
-  document.getElementById('endTitle').textContent=win?`${st.isHidden?st.name:'STAGE '+st.id} 클리어!`:'별빛 요새 함락';
+  document.getElementById('endTitle').textContent=win?`${st.isHidden?st.name:'STAGE '+st.id} 클리어!`:'뇌절타워 디팬스 함락';
   document.getElementById('endDesc').innerHTML=win?`💎 ${st.reward} 크리스탈을 획득했습니다!${unlockMsg}`:'생명력이 모두 소진되었습니다.';
   document.getElementById('nextStageBtn').textContent=win?(curStageId<STAGES.length?'다음 스테이지 ➔':'다시 플레이'):'↻ 다시 도전하기';
   document.getElementById('endOverlay').style.display='flex';
